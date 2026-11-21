@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>chocobutler</id>
-    <version>2.0.0</version>
+    <version>2.1.0</version>
     <title>ChocoButler</title>
     <authors>Cokelid</authors>
     <projectUrl>https://github.com/cokelid/ChocoButler</projectUrl>
@@ -46,11 +46,11 @@ After installation, ChocoButler will appear in your system tray.
 ## License
 This software is licensed under the GPL-3.0 License.
     </description>
-    <releaseNotes>### Changes
-* Version 2 is a complete rewrite of Chocobutler
-* Now a native Windows app (.NET)
-* No more Powershell and/or annoying command/terminal window in the background
-* Proper settings dialog, no need to edit a settings file</releaseNotes>
+    <releaseNotes>### Added
+* Updates are now installed package by package with a progress window (overall progress, current package and phase, finished and failed packages). A failed package no longer stops the run. Cancel finishes the current package, a second click kills the running Chocolatey process. Only one UAC prompt per run.
+* New setting Icon style (Original, Classic, Animated) with a preview in the settings dialog. The animated style follows the taskbar theme and can be colored per state.
+### Changes
+* The brown icon is easier to read and contains multiple sizes.</releaseNotes>
     <copyright>Copyright 2025 Cokelid (https://github.com/cokelid)</copyright>
     <dependencies>
       <dependency id="chocolatey" version="2.1.0" />

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Menu.InstallUpdates" xml:space="preserve"><value>安装更新（{0}）...</value></data>
+  <data name="Menu.OutdatedPackages" xml:space="preserve"><value>过期的软件包</value></data>
+  <data name="Menu.CheckNow" xml:space="preserve"><value>立即检查过期的软件包</value></data>
+  <data name="Menu.Settings" xml:space="preserve"><value>设置...</value></data>
+  <data name="Menu.Exit" xml:space="preserve"><value>退出</value></data>
+  <data name="Menu.Advanced" xml:space="preserve"><value>高级</value></data>
+  <data name="Menu.OpenReadme" xml:space="preserve"><value>打开 ChocoButler README（网页）</value></data>
+  <data name="Menu.OpenLog" xml:space="preserve"><value>打开 Chocolatey 日志文件</value></data>
+  <data name="Menu.LogNotFound" xml:space="preserve"><value>（未找到 Chocolatey 日志文件？）</value></data>
+  <data name="Menu.OpenGui" xml:space="preserve"><value>打开 Chocolatey GUI</value></data>
+  <data name="Menu.GuiNotFound" xml:space="preserve"><value>（未找到 Chocolatey GUI）</value></data>
+  <data name="Menu.About" xml:space="preserve"><value>关于</value></data>
+  <data name="Status.Updating.One" xml:space="preserve"><value>正在更新 {0}/{1} 个软件包</value></data>
+  <data name="Status.Updating.Other" xml:space="preserve"><value>正在更新 {0}/{1} 个软件包</value></data>
+  <data name="Status.StartedAt" xml:space="preserve"><value>开始时间：{0}</value></data>
+  <data name="Status.StartingUpdate" xml:space="preserve"><value>正在开始更新...</value></data>
+  <data name="Status.Checking" xml:space="preserve"><value>正在检查过期的软件包...</value></data>
+  <data name="Status.CheckStartedAt" xml:space="preserve"><value>检查开始时间：{0}</value></data>
+  <data name="Status.CheckStarted" xml:space="preserve"><value>检查已开始...</value></data>
+  <data name="Status.NoOutdated" xml:space="preserve"><value>没有过期的软件包</value></data>
+  <data name="Status.Outdated.One" xml:space="preserve"><value>{0} 个过期的软件包</value></data>
+  <data name="Status.Outdated.Other" xml:space="preserve"><value>{0} 个过期的软件包</value></data>
+  <data name="Status.LastChecked" xml:space="preserve"><value>上次检查：{0}</value></data>
+  <data name="Status.NoCheckYet" xml:space="preserve"><value>尚未检查</value></data>
+  <data name="Tip.Updating" xml:space="preserve"><value>ChocoButler - 正在更新 {0}/{1}</value></data>
+  <data name="Tip.Checking" xml:space="preserve"><value>ChocoButler - 正在检查过期的软件包...</value></data>
+  <data name="Tip.UpdatesAvailable.One" xml:space="preserve"><value>ChocoButler - 有 {0} 个可用更新</value></data>
+  <data name="Tip.UpdatesAvailable.Other" xml:space="preserve"><value>ChocoButler - 有 {0} 个可用更新</value></data>
+  <data name="Tip.NoUpdates" xml:space="preserve"><value>ChocoButler - 没有可用更新</value></data>
+  <data name="Msg.CheckFailedNetwork" xml:space="preserve"><value>无法检查更新。请检查网络连接后重试。</value></data>
+  <data name="Msg.CheckError" xml:space="preserve"><value>检查更新时出错：{0}</value></data>
+  <data name="Balloon.Title" xml:space="preserve"><value>Chocolatey 过期的软件包</value></data>
+  <data name="Balloon.Body.One" xml:space="preserve"><value>{0} 个过期的软件包：
+{1}</value></data>
+  <data name="Balloon.Body.Other" xml:space="preserve"><value>{0} 个过期的软件包：
+{1}</value></data>
+  <data name="Msg.ConfirmUpgrade.One" xml:space="preserve"><value>要继续升级 {0} 个软件包吗？
+
+{1}</value></data>
+  <data name="Msg.ConfirmUpgrade.Other" xml:space="preserve"><value>要继续升级 {0} 个软件包吗？
+
+{1}</value></data>
+  <data name="Msg.CheckRunning" xml:space="preserve"><value>正在检查过期的软件包。请在检查完成后重试。</value></data>
+  <data name="Msg.NoUpdates" xml:space="preserve"><value>没有可用更新。</value></data>
+  <data name="Msg.UacDeclined" xml:space="preserve"><value>升级已取消（未授予管理员权限）。</value></data>
+  <data name="Msg.UpgradeError" xml:space="preserve"><value>运行升级时出错：{0}</value></data>
+  <data name="Msg.SettingsFileNotImplemented" xml:space="preserve"><value>打开设置文件（尚未实现）</value></data>
+  <data name="Msg.OpenReadmeFailed" xml:space="preserve"><value>无法打开 README：{0}</value></data>
+  <data name="Msg.OpenLogFailed" xml:space="preserve"><value>无法打开日志文件：{0}</value></data>
+  <data name="Msg.LogNotFound" xml:space="preserve"><value>未找到 Chocolatey 日志文件。</value></data>
+  <data name="Msg.OpenGuiFailed" xml:space="preserve"><value>无法打开 Chocolatey GUI：{0}</value></data>
+  <data name="Msg.GuiNotFound" xml:space="preserve"><value>未找到 Chocolatey GUI 可执行文件。</value></data>
+  <data name="Msg.NoSystemFolders" xml:space="preserve"><value>无法确定一个或多个必需的系统文件夹。</value></data>
+  <data name="Msg.NoStartupFolder" xml:space="preserve"><value>无法确定 Windows 启动文件夹。</value></data>
+  <data name="Msg.NoExePath" xml:space="preserve"><value>无法确定应用程序可执行文件的路径。</value></data>
+  <data name="Msg.NoWScript" xml:space="preserve"><value>无法访问 COM 对象 WScript.Shell。</value></data>
+  <data name="Msg.NoWScriptCreate" xml:space="preserve"><value>无法创建 COM 对象 WScript.Shell，无法创建启动快捷方式。</value></data>
+  <data name="Msg.NoShortcutObject" xml:space="preserve"><value>无法创建快捷方式对象，无法创建启动快捷方式。</value></data>
+  <data name="Msg.StartupShortcutCreateFailed" xml:space="preserve"><value>无法创建启动快捷方式：{0}</value></data>
+  <data name="Msg.StartupShortcutError" xml:space="preserve"><value>更新启动快捷方式时出错：{0}</value></data>
+  <data name="Msg.About.Title" xml:space="preserve"><value>关于 ChocoButler</value></data>
+  <data name="Msg.About.Body" xml:space="preserve"><value>ChocoButler
+版本：{0}
+
+一款用于监视和更新 Chocolatey 软件包的 Windows 系统托盘应用。
+
+GitHub：{1}
+
+© 2025 Cokelid (https://github.com/cokelid)
+
+本程序不提供任何担保。
+本程序依据 GPL-3.0 许可证发布。
+
+是否打开 GitHub 页面？</value></data>
+  <data name="Msg.OpenGitHubFailed" xml:space="preserve"><value>无法打开 GitHub 页面：{0}</value></data>
+  <data name="Btn.OK" xml:space="preserve"><value>确定</value></data>
+  <data name="Btn.Yes" xml:space="preserve"><value>是</value></data>
+  <data name="Btn.No" xml:space="preserve"><value>否</value></data>
+  <data name="Btn.Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Settings.Title" xml:space="preserve"><value>ChocoButler 设置</value></data>
+  <data name="Settings.Periodic" xml:space="preserve"><value>定期检查更新</value></data>
+  <data name="Settings.CheckEvery" xml:space="preserve"><value>检查更新间隔：</value></data>
+  <data name="Settings.Hours" xml:space="preserve"><value>小时</value></data>
+  <data name="Settings.ShowNotifications" xml:space="preserve"><value>有可用更新时显示通知</value></data>
+  <data name="Settings.StartWithWindows" xml:space="preserve"><value>随 Windows 启动</value></data>
+  <data name="Settings.IconStyle" xml:space="preserve"><value>图标样式：</value></data>
+  <data name="Settings.Style.Original" xml:space="preserve"><value>原始</value></data>
+  <data name="Settings.Style.Classic" xml:space="preserve"><value>经典</value></data>
+  <data name="Settings.Style.Animated" xml:space="preserve"><value>动画</value></data>
+  <data name="Settings.Theme" xml:space="preserve"><value>主题：</value></data>
+  <data name="Settings.Theme.System" xml:space="preserve"><value>跟随系统</value></data>
+  <data name="Settings.Theme.Light" xml:space="preserve"><value>浅色</value></data>
+  <data name="Settings.Theme.Dark" xml:space="preserve"><value>深色</value></data>
+  <data name="Settings.Language" xml:space="preserve"><value>语言：</value></data>
+  <data name="Settings.Language.System" xml:space="preserve"><value>跟随系统</value></data>
+  <data name="Settings.Color" xml:space="preserve"><value>彩色</value></data>
+  <data name="Preview.Idle" xml:space="preserve"><value>无更新</value></data>
+  <data name="Preview.Checking" xml:space="preserve"><value>检查中</value></data>
+  <data name="Preview.Installing" xml:space="preserve"><value>安装中</value></data>
+  <data name="Preview.Updates" xml:space="preserve"><value>发现更新</value></data>
+  <data name="Preview.KeepsIcon" xml:space="preserve"><value>（图标不变）</value></data>
+  <data name="Settings.Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Progress.Title" xml:space="preserve"><value>ChocoButler – 正在安装更新</value></data>
+  <data name="Progress.Phase.Starting" xml:space="preserve"><value>正在启动</value></data>
+  <data name="Progress.Phase.Downloading" xml:space="preserve"><value>正在下载</value></data>
+  <data name="Progress.Phase.Installing" xml:space="preserve"><value>正在安装</value></data>
+  <data name="Progress.Phase.Finalizing" xml:space="preserve"><value>正在完成</value></data>
+  <data name="Progress.Status.Starting" xml:space="preserve"><value>正在启动 …</value></data>
+  <data name="Progress.Status.Downloading" xml:space="preserve"><value>正在下载 … {0}%</value></data>
+  <data name="Progress.Status.DownloadingNoPercent" xml:space="preserve"><value>正在下载 …</value></data>
+  <data name="Progress.Status.Installing" xml:space="preserve"><value>正在安装 …</value></data>
+  <data name="Progress.Status.Finalizing" xml:space="preserve"><value>正在完成 …</value></data>
+  <data name="Progress.Reboot" xml:space="preserve"><value>需要重启</value></data>
+  <data name="Progress.Aborted" xml:space="preserve"><value>已中止</value></data>
+  <data name="Progress.Error" xml:space="preserve"><value>错误</value></data>
+  <data name="Progress.Exit" xml:space="preserve"><value>退出码 {0}</value></data>
+  <data name="Progress.Done" xml:space="preserve"><value>已完成</value></data>
+  <data name="Progress.DoneCount" xml:space="preserve"><value>已完成 {0}/{1}</value></data>
+  <data name="Progress.WaitingInstaller" xml:space="preserve"><value>正在等待安装程序 …</value></data>
+  <data name="Progress.Button.Kill" xml:space="preserve"><value>结束进程</value></data>
+  <data name="Progress.Button.Killing" xml:space="preserve"><value>正在结束 …</value></data>
+  <data name="Progress.Button.Close" xml:space="preserve"><value>关闭</value></data>
+  <data name="Progress.ShowList" xml:space="preserve"><value>显示列表</value></data>
+  <data name="Progress.Status.Aborting" xml:space="preserve"><value>正在中止 … 中止可能会留下未完全安装的软件包。</value></data>
+  <data name="Progress.Status.CancelRequested" xml:space="preserve"><value>将在 {0} 之后结束 … 其余软件包将被跳过。</value></data>
+  <data name="Progress.Sum.Ok" xml:space="preserve"><value>成功 {0}</value></data>
+  <data name="Progress.Sum.Fail" xml:space="preserve"><value>失败 {0}</value></data>
+  <data name="Progress.Sum.Skipped" xml:space="preserve"><value>跳过 {0}</value></data>
+  <data name="Progress.Col.Package" xml:space="preserve"><value>软件包</value></data>
+  <data name="Progress.Col.Version" xml:space="preserve"><value>版本</value></data>
+  <data name="Progress.Col.Result" xml:space="preserve"><value>结果</value></data>
+  <data name="Exit.Success" xml:space="preserve"><value>升级成功完成。</value></data>
+  <data name="Exit.3010" xml:space="preserve"><value>升级成功。需要重启。（退出码 3010）</value></data>
+  <data name="Exit.1641" xml:space="preserve"><value>升级成功。已启动重启。（退出码 1641）</value></data>
+  <data name="Exit.350" xml:space="preserve"><value>检测到有待处理的重启，未执行任何操作。（退出码 350）</value></data>
+  <data name="Exit.1604" xml:space="preserve"><value>安装已挂起，未完成。（退出码 1604）</value></data>
+  <data name="Exit.Minus999" xml:space="preserve"><value>已取消。需要管理员权限！（退出码 -999）</value></data>
+  <data name="Exit.Minus1" xml:space="preserve"><value>升级过程中出错。请手动更新。（退出码 -1）</value></data>
+  <data name="Exit.Unknown" xml:space="preserve"><value>未知错误。退出码：{0}。详见日志文件（“高级”菜单）。</value></data>
+  <data name="Run.Skipped" xml:space="preserve"><value>已跳过（已取消）。</value></data>
+  <data name="Run.Aborted" xml:space="preserve"><value>已中止。该软件包可能处于不一致状态；请使用 `choco upgrade --force` 重新安装。</value></data>
+  <data name="Session.CouldNotConnect" xml:space="preserve"><value>无法连接到升级工作进程。</value></data>
+  <data name="Session.NotServed" xml:space="preserve"><value>该管道并非由升级工作进程提供。</value></data>
+  <data name="Session.Ended" xml:space="preserve"><value>升级工作进程意外结束。</value></data>
+  <data name="Session.Lost" xml:space="preserve"><value>与升级工作进程的连接已断开。</value></data>
+</root>

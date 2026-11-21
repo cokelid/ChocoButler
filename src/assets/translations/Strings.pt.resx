@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Menu.InstallUpdates" xml:space="preserve"><value>Instalar atualizações ({0})...</value></data>
+  <data name="Menu.OutdatedPackages" xml:space="preserve"><value>Pacotes desatualizados</value></data>
+  <data name="Menu.CheckNow" xml:space="preserve"><value>Verificar pacotes desatualizados agora</value></data>
+  <data name="Menu.Settings" xml:space="preserve"><value>Configurações...</value></data>
+  <data name="Menu.Exit" xml:space="preserve"><value>Sair</value></data>
+  <data name="Menu.Advanced" xml:space="preserve"><value>Avançado</value></data>
+  <data name="Menu.OpenReadme" xml:space="preserve"><value>Abrir o README do ChocoButler (web)</value></data>
+  <data name="Menu.OpenLog" xml:space="preserve"><value>Abrir o arquivo de log do Chocolatey</value></data>
+  <data name="Menu.LogNotFound" xml:space="preserve"><value>(Arquivo de log do Chocolatey não encontrado?)</value></data>
+  <data name="Menu.OpenGui" xml:space="preserve"><value>Abrir o Chocolatey GUI</value></data>
+  <data name="Menu.GuiNotFound" xml:space="preserve"><value>(Chocolatey GUI não encontrado)</value></data>
+  <data name="Menu.About" xml:space="preserve"><value>Sobre</value></data>
+  <data name="Status.Updating.One" xml:space="preserve"><value>Atualizando pacote {0}/{1}</value></data>
+  <data name="Status.Updating.Other" xml:space="preserve"><value>Atualizando pacotes {0}/{1}</value></data>
+  <data name="Status.StartedAt" xml:space="preserve"><value>Iniciado às: {0}</value></data>
+  <data name="Status.StartingUpdate" xml:space="preserve"><value>Iniciando a atualização...</value></data>
+  <data name="Status.Checking" xml:space="preserve"><value>Verificando pacotes desatualizados...</value></data>
+  <data name="Status.CheckStartedAt" xml:space="preserve"><value>Verificação iniciada: {0}</value></data>
+  <data name="Status.CheckStarted" xml:space="preserve"><value>Verificação iniciada...</value></data>
+  <data name="Status.NoOutdated" xml:space="preserve"><value>Nenhum pacote desatualizado</value></data>
+  <data name="Status.Outdated.One" xml:space="preserve"><value>{0} pacote desatualizado</value></data>
+  <data name="Status.Outdated.Other" xml:space="preserve"><value>{0} pacotes desatualizados</value></data>
+  <data name="Status.LastChecked" xml:space="preserve"><value>Última verificação: {0}</value></data>
+  <data name="Status.NoCheckYet" xml:space="preserve"><value>Nenhuma verificação realizada ainda</value></data>
+  <data name="Tip.Updating" xml:space="preserve"><value>ChocoButler - Atualizando {0}/{1}</value></data>
+  <data name="Tip.Checking" xml:space="preserve"><value>ChocoButler - Verificando pacotes desatualizados...</value></data>
+  <data name="Tip.UpdatesAvailable.One" xml:space="preserve"><value>ChocoButler - {0} atualização disponível</value></data>
+  <data name="Tip.UpdatesAvailable.Other" xml:space="preserve"><value>ChocoButler - {0} atualizações disponíveis</value></data>
+  <data name="Tip.NoUpdates" xml:space="preserve"><value>ChocoButler - Nenhuma atualização disponível</value></data>
+  <data name="Msg.CheckFailedNetwork" xml:space="preserve"><value>Não foi possível verificar atualizações. Verifique sua conexão com a internet e tente novamente.</value></data>
+  <data name="Msg.CheckError" xml:space="preserve"><value>Erro ao verificar atualizações: {0}</value></data>
+  <data name="Balloon.Title" xml:space="preserve"><value>Pacotes desatualizados do Chocolatey</value></data>
+  <data name="Balloon.Body.One" xml:space="preserve"><value>{0} pacote desatualizado:
+{1}</value></data>
+  <data name="Balloon.Body.Other" xml:space="preserve"><value>{0} pacotes desatualizados:
+{1}</value></data>
+  <data name="Msg.ConfirmUpgrade.One" xml:space="preserve"><value>Continuar com a atualização de {0} pacote?
+
+{1}</value></data>
+  <data name="Msg.ConfirmUpgrade.Other" xml:space="preserve"><value>Continuar com a atualização de {0} pacotes?
+
+{1}</value></data>
+  <data name="Msg.CheckRunning" xml:space="preserve"><value>Uma verificação de pacotes desatualizados está em andamento. Tente novamente quando ela terminar.</value></data>
+  <data name="Msg.NoUpdates" xml:space="preserve"><value>Nenhuma atualização disponível.</value></data>
+  <data name="Msg.UacDeclined" xml:space="preserve"><value>Atualização cancelada (a permissão de administrador não foi concedida).</value></data>
+  <data name="Msg.UpgradeError" xml:space="preserve"><value>Erro ao executar a atualização: {0}</value></data>
+  <data name="Msg.SettingsFileNotImplemented" xml:space="preserve"><value>Abrir arquivo de configurações (ainda não implementado)</value></data>
+  <data name="Msg.OpenReadmeFailed" xml:space="preserve"><value>Falha ao abrir o README: {0}</value></data>
+  <data name="Msg.OpenLogFailed" xml:space="preserve"><value>Falha ao abrir o arquivo de log: {0}</value></data>
+  <data name="Msg.LogNotFound" xml:space="preserve"><value>Arquivo de log do Chocolatey não encontrado.</value></data>
+  <data name="Msg.OpenGuiFailed" xml:space="preserve"><value>Falha ao abrir o Chocolatey GUI: {0}</value></data>
+  <data name="Msg.GuiNotFound" xml:space="preserve"><value>Executável do Chocolatey GUI não encontrado.</value></data>
+  <data name="Msg.NoSystemFolders" xml:space="preserve"><value>Não foi possível determinar uma ou mais pastas do sistema necessárias.</value></data>
+  <data name="Msg.NoStartupFolder" xml:space="preserve"><value>Não foi possível determinar a pasta Inicializar do Windows.</value></data>
+  <data name="Msg.NoExePath" xml:space="preserve"><value>Não foi possível determinar o caminho do executável do aplicativo.</value></data>
+  <data name="Msg.NoWScript" xml:space="preserve"><value>Não foi possível acessar o objeto COM WScript.Shell.</value></data>
+  <data name="Msg.NoWScriptCreate" xml:space="preserve"><value>Falha ao criar o objeto COM WScript.Shell. Não é possível criar o atalho de inicialização.</value></data>
+  <data name="Msg.NoShortcutObject" xml:space="preserve"><value>Falha ao criar o objeto de atalho. Não é possível criar o atalho de inicialização.</value></data>
+  <data name="Msg.StartupShortcutCreateFailed" xml:space="preserve"><value>Falha ao criar o atalho de inicialização: {0}</value></data>
+  <data name="Msg.StartupShortcutError" xml:space="preserve"><value>Erro ao atualizar o atalho de inicialização: {0}</value></data>
+  <data name="Msg.About.Title" xml:space="preserve"><value>Sobre o ChocoButler</value></data>
+  <data name="Msg.About.Body" xml:space="preserve"><value>ChocoButler
+Versão: {0}
+
+Um aplicativo da bandeja do sistema do Windows para monitorar e atualizar pacotes do Chocolatey.
+
+GitHub: {1}
+
+© 2025 Cokelid (https://github.com/cokelid)
+
+Este programa é fornecido SEM QUALQUER GARANTIA.
+É distribuído sob a licença GPL-3.0.
+
+Abrir a página do GitHub?</value></data>
+  <data name="Msg.OpenGitHubFailed" xml:space="preserve"><value>Falha ao abrir a página do GitHub: {0}</value></data>
+  <data name="Btn.OK" xml:space="preserve"><value>OK</value></data>
+  <data name="Btn.Yes" xml:space="preserve"><value>Sim</value></data>
+  <data name="Btn.No" xml:space="preserve"><value>Não</value></data>
+  <data name="Btn.Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Settings.Title" xml:space="preserve"><value>Configurações do ChocoButler</value></data>
+  <data name="Settings.Periodic" xml:space="preserve"><value>Verificar atualizações periodicamente</value></data>
+  <data name="Settings.CheckEvery" xml:space="preserve"><value>Verificar atualizações a cada:</value></data>
+  <data name="Settings.Hours" xml:space="preserve"><value>horas</value></data>
+  <data name="Settings.ShowNotifications" xml:space="preserve"><value>Mostrar notificações quando houver atualizações</value></data>
+  <data name="Settings.StartWithWindows" xml:space="preserve"><value>Iniciar com o Windows</value></data>
+  <data name="Settings.IconStyle" xml:space="preserve"><value>Estilo do ícone:</value></data>
+  <data name="Settings.Style.Original" xml:space="preserve"><value>Original</value></data>
+  <data name="Settings.Style.Classic" xml:space="preserve"><value>Clássico</value></data>
+  <data name="Settings.Style.Animated" xml:space="preserve"><value>Animado</value></data>
+  <data name="Settings.Theme" xml:space="preserve"><value>Tema:</value></data>
+  <data name="Settings.Theme.System" xml:space="preserve"><value>Padrão do sistema</value></data>
+  <data name="Settings.Theme.Light" xml:space="preserve"><value>Claro</value></data>
+  <data name="Settings.Theme.Dark" xml:space="preserve"><value>Escuro</value></data>
+  <data name="Settings.Language" xml:space="preserve"><value>Idioma:</value></data>
+  <data name="Settings.Language.System" xml:space="preserve"><value>Padrão do sistema</value></data>
+  <data name="Settings.Color" xml:space="preserve"><value>Colorido</value></data>
+  <data name="Preview.Idle" xml:space="preserve"><value>Sem atualizações</value></data>
+  <data name="Preview.Checking" xml:space="preserve"><value>Verificando</value></data>
+  <data name="Preview.Installing" xml:space="preserve"><value>Instalando</value></data>
+  <data name="Preview.Updates" xml:space="preserve"><value>Atualizações encontradas</value></data>
+  <data name="Preview.KeepsIcon" xml:space="preserve"><value>(sem alteração)</value></data>
+  <data name="Settings.Save" xml:space="preserve"><value>Salvar</value></data>
+  <data name="Progress.Title" xml:space="preserve"><value>ChocoButler – Instalando atualizações</value></data>
+  <data name="Progress.Phase.Starting" xml:space="preserve"><value>Iniciando</value></data>
+  <data name="Progress.Phase.Downloading" xml:space="preserve"><value>Baixando</value></data>
+  <data name="Progress.Phase.Installing" xml:space="preserve"><value>Instalando</value></data>
+  <data name="Progress.Phase.Finalizing" xml:space="preserve"><value>Finalizando</value></data>
+  <data name="Progress.Status.Starting" xml:space="preserve"><value>Iniciando …</value></data>
+  <data name="Progress.Status.Downloading" xml:space="preserve"><value>Baixando … {0}%</value></data>
+  <data name="Progress.Status.DownloadingNoPercent" xml:space="preserve"><value>Baixando …</value></data>
+  <data name="Progress.Status.Installing" xml:space="preserve"><value>Instalando …</value></data>
+  <data name="Progress.Status.Finalizing" xml:space="preserve"><value>Finalizando …</value></data>
+  <data name="Progress.Reboot" xml:space="preserve"><value>Reinicialização necessária</value></data>
+  <data name="Progress.Aborted" xml:space="preserve"><value>cancelado</value></data>
+  <data name="Progress.Error" xml:space="preserve"><value>Erro</value></data>
+  <data name="Progress.Exit" xml:space="preserve"><value>Saída {0}</value></data>
+  <data name="Progress.Done" xml:space="preserve"><value>Concluído</value></data>
+  <data name="Progress.DoneCount" xml:space="preserve"><value>{0} de {1} concluídos</value></data>
+  <data name="Progress.WaitingInstaller" xml:space="preserve"><value>Aguardando o instalador …</value></data>
+  <data name="Progress.Button.Kill" xml:space="preserve"><value>Encerrar processo</value></data>
+  <data name="Progress.Button.Killing" xml:space="preserve"><value>Encerrando …</value></data>
+  <data name="Progress.Button.Close" xml:space="preserve"><value>Fechar</value></data>
+  <data name="Progress.ShowList" xml:space="preserve"><value>Mostrar lista</value></data>
+  <data name="Progress.Status.Aborting" xml:space="preserve"><value>Cancelando … Cancelar pode deixar pacotes parcialmente instalados.</value></data>
+  <data name="Progress.Status.CancelRequested" xml:space="preserve"><value>Terminando após {0} … Os demais pacotes serão ignorados.</value></data>
+  <data name="Progress.Sum.Ok" xml:space="preserve"><value>{0} com êxito</value></data>
+  <data name="Progress.Sum.Fail" xml:space="preserve"><value>{0} com falha</value></data>
+  <data name="Progress.Sum.Skipped" xml:space="preserve"><value>{0} ignorados</value></data>
+  <data name="Progress.Col.Package" xml:space="preserve"><value>Pacote</value></data>
+  <data name="Progress.Col.Version" xml:space="preserve"><value>Versão</value></data>
+  <data name="Progress.Col.Result" xml:space="preserve"><value>Resultado</value></data>
+  <data name="Exit.Success" xml:space="preserve"><value>Atualização concluída com sucesso.</value></data>
+  <data name="Exit.3010" xml:space="preserve"><value>Atualização concluída. Reinicialização necessária. (Código de saída 3010)</value></data>
+  <data name="Exit.1641" xml:space="preserve"><value>Atualização concluída. Reinicialização iniciada. (Código de saída 1641)</value></data>
+  <data name="Exit.350" xml:space="preserve"><value>Reinicialização pendente detectada; nenhuma ação foi realizada. (Código de saída 350)</value></data>
+  <data name="Exit.1604" xml:space="preserve"><value>Instalação suspensa, incompleta. (Código de saída 1604)</value></data>
+  <data name="Exit.Minus999" xml:space="preserve"><value>Cancelado. Direitos de administrador necessários! (Código de saída -999)</value></data>
+  <data name="Exit.Minus1" xml:space="preserve"><value>Ocorreu um erro durante a atualização. Atualize manualmente. (Código de saída -1)</value></data>
+  <data name="Exit.Unknown" xml:space="preserve"><value>Erro desconhecido. Código de saída: {0}. Abra o arquivo de log para mais detalhes (menu Avançado).</value></data>
+  <data name="Run.Skipped" xml:space="preserve"><value>Ignorado (cancelado).</value></data>
+  <data name="Run.Aborted" xml:space="preserve"><value>Cancelado. O pacote pode ter ficado em um estado inconsistente; reinstale-o com `choco upgrade --force`.</value></data>
+  <data name="Session.CouldNotConnect" xml:space="preserve"><value>Não foi possível conectar ao processo de atualização.</value></data>
+  <data name="Session.NotServed" xml:space="preserve"><value>O pipe não é fornecido pelo processo de atualização.</value></data>
+  <data name="Session.Ended" xml:space="preserve"><value>O processo de atualização foi encerrado inesperadamente.</value></data>
+  <data name="Session.Lost" xml:space="preserve"><value>A conexão com o processo de atualização foi perdida.</value></data>
+</root>

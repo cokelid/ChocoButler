@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Menu.InstallUpdates" xml:space="preserve"><value>アップデートをインストール（{0}）...</value></data>
+  <data name="Menu.OutdatedPackages" xml:space="preserve"><value>古いパッケージ</value></data>
+  <data name="Menu.CheckNow" xml:space="preserve"><value>今すぐ古いパッケージを確認</value></data>
+  <data name="Menu.Settings" xml:space="preserve"><value>設定...</value></data>
+  <data name="Menu.Exit" xml:space="preserve"><value>終了</value></data>
+  <data name="Menu.Advanced" xml:space="preserve"><value>詳細</value></data>
+  <data name="Menu.OpenReadme" xml:space="preserve"><value>ChocoButler の README を開く（Web）</value></data>
+  <data name="Menu.OpenLog" xml:space="preserve"><value>Chocolatey のログファイルを開く</value></data>
+  <data name="Menu.LogNotFound" xml:space="preserve"><value>（Chocolatey のログファイルが見つかりません）</value></data>
+  <data name="Menu.OpenGui" xml:space="preserve"><value>Chocolatey GUI を開く</value></data>
+  <data name="Menu.GuiNotFound" xml:space="preserve"><value>（Chocolatey GUI が見つかりません）</value></data>
+  <data name="Menu.About" xml:space="preserve"><value>バージョン情報</value></data>
+  <data name="Status.Updating.One" xml:space="preserve"><value>{0}/{1} 個のパッケージを更新中</value></data>
+  <data name="Status.Updating.Other" xml:space="preserve"><value>{0}/{1} 個のパッケージを更新中</value></data>
+  <data name="Status.StartedAt" xml:space="preserve"><value>開始時刻: {0}</value></data>
+  <data name="Status.StartingUpdate" xml:space="preserve"><value>アップデートを開始しています...</value></data>
+  <data name="Status.Checking" xml:space="preserve"><value>古いパッケージを確認しています...</value></data>
+  <data name="Status.CheckStartedAt" xml:space="preserve"><value>確認開始: {0}</value></data>
+  <data name="Status.CheckStarted" xml:space="preserve"><value>確認を開始しました...</value></data>
+  <data name="Status.NoOutdated" xml:space="preserve"><value>古いパッケージはありません</value></data>
+  <data name="Status.Outdated.One" xml:space="preserve"><value>古いパッケージ {0} 件</value></data>
+  <data name="Status.Outdated.Other" xml:space="preserve"><value>古いパッケージ {0} 件</value></data>
+  <data name="Status.LastChecked" xml:space="preserve"><value>最終確認: {0}</value></data>
+  <data name="Status.NoCheckYet" xml:space="preserve"><value>まだ確認していません</value></data>
+  <data name="Tip.Updating" xml:space="preserve"><value>ChocoButler - 更新中 {0}/{1}</value></data>
+  <data name="Tip.Checking" xml:space="preserve"><value>ChocoButler - 古いパッケージを確認中...</value></data>
+  <data name="Tip.UpdatesAvailable.One" xml:space="preserve"><value>ChocoButler - {0} 件のアップデートあり</value></data>
+  <data name="Tip.UpdatesAvailable.Other" xml:space="preserve"><value>ChocoButler - {0} 件のアップデートあり</value></data>
+  <data name="Tip.NoUpdates" xml:space="preserve"><value>ChocoButler - 利用可能なアップデートはありません</value></data>
+  <data name="Msg.CheckFailedNetwork" xml:space="preserve"><value>アップデートを確認できませんでした。インターネット接続を確認して、もう一度お試しください。</value></data>
+  <data name="Msg.CheckError" xml:space="preserve"><value>アップデートの確認中にエラーが発生しました: {0}</value></data>
+  <data name="Balloon.Title" xml:space="preserve"><value>古い Chocolatey パッケージ</value></data>
+  <data name="Balloon.Body.One" xml:space="preserve"><value>古いパッケージ {0} 件:
+{1}</value></data>
+  <data name="Balloon.Body.Other" xml:space="preserve"><value>古いパッケージ {0} 件:
+{1}</value></data>
+  <data name="Msg.ConfirmUpgrade.One" xml:space="preserve"><value>{0} 個のパッケージをアップグレードしますか?
+
+{1}</value></data>
+  <data name="Msg.ConfirmUpgrade.Other" xml:space="preserve"><value>{0} 個のパッケージをアップグレードしますか?
+
+{1}</value></data>
+  <data name="Msg.CheckRunning" xml:space="preserve"><value>古いパッケージの確認を実行中です。完了してからもう一度お試しください。</value></data>
+  <data name="Msg.NoUpdates" xml:space="preserve"><value>利用可能なアップデートはありません。</value></data>
+  <data name="Msg.UacDeclined" xml:space="preserve"><value>アップグレードをキャンセルしました（管理者権限が許可されませんでした）。</value></data>
+  <data name="Msg.UpgradeError" xml:space="preserve"><value>アップグレードの実行中にエラーが発生しました: {0}</value></data>
+  <data name="Msg.SettingsFileNotImplemented" xml:space="preserve"><value>設定ファイルを開く（未実装）</value></data>
+  <data name="Msg.OpenReadmeFailed" xml:space="preserve"><value>README を開けませんでした: {0}</value></data>
+  <data name="Msg.OpenLogFailed" xml:space="preserve"><value>ログファイルを開けませんでした: {0}</value></data>
+  <data name="Msg.LogNotFound" xml:space="preserve"><value>Chocolatey のログファイルが見つかりません。</value></data>
+  <data name="Msg.OpenGuiFailed" xml:space="preserve"><value>Chocolatey GUI を開けませんでした: {0}</value></data>
+  <data name="Msg.GuiNotFound" xml:space="preserve"><value>Chocolatey GUI の実行ファイルが見つかりません。</value></data>
+  <data name="Msg.NoSystemFolders" xml:space="preserve"><value>必要なシステムフォルダーを 1 つ以上特定できませんでした。</value></data>
+  <data name="Msg.NoStartupFolder" xml:space="preserve"><value>Windows のスタートアップ フォルダーを特定できませんでした。</value></data>
+  <data name="Msg.NoExePath" xml:space="preserve"><value>アプリケーションの実行ファイルのパスを特定できませんでした。</value></data>
+  <data name="Msg.NoWScript" xml:space="preserve"><value>COM オブジェクト WScript.Shell にアクセスできませんでした。</value></data>
+  <data name="Msg.NoWScriptCreate" xml:space="preserve"><value>COM オブジェクト WScript.Shell を作成できませんでした。スタートアップのショートカットを作成できません。</value></data>
+  <data name="Msg.NoShortcutObject" xml:space="preserve"><value>ショートカット オブジェクトを作成できませんでした。スタートアップのショートカットを作成できません。</value></data>
+  <data name="Msg.StartupShortcutCreateFailed" xml:space="preserve"><value>スタートアップのショートカットを作成できませんでした: {0}</value></data>
+  <data name="Msg.StartupShortcutError" xml:space="preserve"><value>スタートアップのショートカットの更新中にエラーが発生しました: {0}</value></data>
+  <data name="Msg.About.Title" xml:space="preserve"><value>ChocoButler について</value></data>
+  <data name="Msg.About.Body" xml:space="preserve"><value>ChocoButler
+バージョン: {0}
+
+Chocolatey パッケージを監視・更新する Windows タスクトレイ アプリです。
+
+GitHub: {1}
+
+© 2025 Cokelid (https://github.com/cokelid)
+
+本プログラムには一切の保証がありません。
+GPL-3.0 ライセンスの下で公開されています。
+
+GitHub のページを開きますか?</value></data>
+  <data name="Msg.OpenGitHubFailed" xml:space="preserve"><value>GitHub のページを開けませんでした: {0}</value></data>
+  <data name="Btn.OK" xml:space="preserve"><value>OK</value></data>
+  <data name="Btn.Yes" xml:space="preserve"><value>はい</value></data>
+  <data name="Btn.No" xml:space="preserve"><value>いいえ</value></data>
+  <data name="Btn.Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="Settings.Title" xml:space="preserve"><value>ChocoButler の設定</value></data>
+  <data name="Settings.Periodic" xml:space="preserve"><value>定期的にアップデートを確認する</value></data>
+  <data name="Settings.CheckEvery" xml:space="preserve"><value>アップデートの確認間隔:</value></data>
+  <data name="Settings.Hours" xml:space="preserve"><value>時間</value></data>
+  <data name="Settings.ShowNotifications" xml:space="preserve"><value>アップデートがあるときに通知を表示する</value></data>
+  <data name="Settings.StartWithWindows" xml:space="preserve"><value>Windows と同時に起動する</value></data>
+  <data name="Settings.IconStyle" xml:space="preserve"><value>アイコンのスタイル:</value></data>
+  <data name="Settings.Style.Original" xml:space="preserve"><value>オリジナル</value></data>
+  <data name="Settings.Style.Classic" xml:space="preserve"><value>クラシック</value></data>
+  <data name="Settings.Style.Animated" xml:space="preserve"><value>アニメーション</value></data>
+  <data name="Settings.Theme" xml:space="preserve"><value>テーマ:</value></data>
+  <data name="Settings.Theme.System" xml:space="preserve"><value>システムの既定</value></data>
+  <data name="Settings.Theme.Light" xml:space="preserve"><value>ライト</value></data>
+  <data name="Settings.Theme.Dark" xml:space="preserve"><value>ダーク</value></data>
+  <data name="Settings.Language" xml:space="preserve"><value>言語:</value></data>
+  <data name="Settings.Language.System" xml:space="preserve"><value>システムの既定</value></data>
+  <data name="Settings.Color" xml:space="preserve"><value>カラー</value></data>
+  <data name="Preview.Idle" xml:space="preserve"><value>更新なし</value></data>
+  <data name="Preview.Checking" xml:space="preserve"><value>確認中</value></data>
+  <data name="Preview.Installing" xml:space="preserve"><value>インストール中</value></data>
+  <data name="Preview.Updates" xml:space="preserve"><value>更新あり</value></data>
+  <data name="Preview.KeepsIcon" xml:space="preserve"><value>（変更なし）</value></data>
+  <data name="Settings.Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Progress.Title" xml:space="preserve"><value>ChocoButler – アップデートをインストール中</value></data>
+  <data name="Progress.Phase.Starting" xml:space="preserve"><value>開始中</value></data>
+  <data name="Progress.Phase.Downloading" xml:space="preserve"><value>ダウンロード中</value></data>
+  <data name="Progress.Phase.Installing" xml:space="preserve"><value>インストール中</value></data>
+  <data name="Progress.Phase.Finalizing" xml:space="preserve"><value>完了処理中</value></data>
+  <data name="Progress.Status.Starting" xml:space="preserve"><value>開始しています …</value></data>
+  <data name="Progress.Status.Downloading" xml:space="preserve"><value>ダウンロード中 … {0}%</value></data>
+  <data name="Progress.Status.DownloadingNoPercent" xml:space="preserve"><value>ダウンロード中 …</value></data>
+  <data name="Progress.Status.Installing" xml:space="preserve"><value>インストール中 …</value></data>
+  <data name="Progress.Status.Finalizing" xml:space="preserve"><value>完了処理中 …</value></data>
+  <data name="Progress.Reboot" xml:space="preserve"><value>再起動が必要</value></data>
+  <data name="Progress.Aborted" xml:space="preserve"><value>中止</value></data>
+  <data name="Progress.Error" xml:space="preserve"><value>エラー</value></data>
+  <data name="Progress.Exit" xml:space="preserve"><value>終了コード {0}</value></data>
+  <data name="Progress.Done" xml:space="preserve"><value>完了</value></data>
+  <data name="Progress.DoneCount" xml:space="preserve"><value>{0}/{1} 件完了</value></data>
+  <data name="Progress.WaitingInstaller" xml:space="preserve"><value>インストーラーを待機中 …</value></data>
+  <data name="Progress.Button.Kill" xml:space="preserve"><value>プロセスを強制終了</value></data>
+  <data name="Progress.Button.Killing" xml:space="preserve"><value>強制終了中 …</value></data>
+  <data name="Progress.Button.Close" xml:space="preserve"><value>閉じる</value></data>
+  <data name="Progress.ShowList" xml:space="preserve"><value>一覧を表示</value></data>
+  <data name="Progress.Status.Aborting" xml:space="preserve"><value>中止しています … 中止すると、インストールが中途半端なパッケージが残る場合があります。</value></data>
+  <data name="Progress.Status.CancelRequested" xml:space="preserve"><value>{0} の完了後に終了します … 残りのパッケージはスキップされます。</value></data>
+  <data name="Progress.Sum.Ok" xml:space="preserve"><value>成功 {0} 件</value></data>
+  <data name="Progress.Sum.Fail" xml:space="preserve"><value>失敗 {0} 件</value></data>
+  <data name="Progress.Sum.Skipped" xml:space="preserve"><value>スキップ {0} 件</value></data>
+  <data name="Progress.Col.Package" xml:space="preserve"><value>パッケージ</value></data>
+  <data name="Progress.Col.Version" xml:space="preserve"><value>バージョン</value></data>
+  <data name="Progress.Col.Result" xml:space="preserve"><value>結果</value></data>
+  <data name="Exit.Success" xml:space="preserve"><value>アップグレードが正常に完了しました。</value></data>
+  <data name="Exit.3010" xml:space="preserve"><value>アップグレードに成功しました。再起動が必要です。（終了コード 3010）</value></data>
+  <data name="Exit.1641" xml:space="preserve"><value>アップグレードに成功しました。再起動が開始されました。（終了コード 1641）</value></data>
+  <data name="Exit.350" xml:space="preserve"><value>保留中の再起動が検出されたため、何も実行されませんでした。（終了コード 350）</value></data>
+  <data name="Exit.1604" xml:space="preserve"><value>インストールが中断され、完了していません。（終了コード 1604）</value></data>
+  <data name="Exit.Minus999" xml:space="preserve"><value>キャンセルされました。管理者権限が必要です。（終了コード -999）</value></data>
+  <data name="Exit.Minus1" xml:space="preserve"><value>アップグレード中にエラーが発生しました。手動で更新してください。（終了コード -1）</value></data>
+  <data name="Exit.Unknown" xml:space="preserve"><value>不明なエラーです。終了コード: {0}。詳細はログファイルを参照してください（［詳細］メニュー）。</value></data>
+  <data name="Run.Skipped" xml:space="preserve"><value>スキップしました（キャンセル）。</value></data>
+  <data name="Run.Aborted" xml:space="preserve"><value>中止されました。パッケージが不整合な状態になっている可能性があります。`choco upgrade --force` で再インストールしてください。</value></data>
+  <data name="Session.CouldNotConnect" xml:space="preserve"><value>アップグレード ワーカーに接続できませんでした。</value></data>
+  <data name="Session.NotServed" xml:space="preserve"><value>パイプがアップグレード ワーカーから提供されていません。</value></data>
+  <data name="Session.Ended" xml:space="preserve"><value>アップグレード ワーカーが予期せず終了しました。</value></data>
+  <data name="Session.Lost" xml:space="preserve"><value>アップグレード ワーカーとの接続が失われました。</value></data>
+</root>
