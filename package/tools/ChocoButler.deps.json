@@ -1,13 +1,12 @@
 {
   "runtimeTarget": {
-    "name": ".NETCoreApp,Version=v8.0/win-x86",
+    "name": ".NETCoreApp,Version=v8.0",
     "signature": ""
   },
   "compilationOptions": {},
   "targets": {
-    ".NETCoreApp,Version=v8.0": {},
-    ".NETCoreApp,Version=v8.0/win-x86": {
-      "ChocoButler/2.0.0": {
+    ".NETCoreApp,Version=v8.0": {
+      "ChocoButler/2.1.0": {
         "runtime": {
           "ChocoButler.dll": {}
         }
@@ -15,7 +14,7 @@
     }
   },
   "libraries": {
-    "ChocoButler/2.0.0": {
+    "ChocoButler/2.1.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

@@ -1,6 +1,6 @@
 # ChocoButler Changelog
 
-## [[v2.1.0](https://github.com/cokelid/ChocoButler/releases/tag/v2.1.0)] 2026-11-22
+## [[v2.1.0](https://github.com/cokelid/ChocoButler/releases/tag/v2.1.0)] 2026-12-01
 ### Added
 * Updates are now installed package by package with a progress window (overall progress, current package and phase, list of finished and failed packages) instead of one console window
     * A failed package no longer stops the run; failures are listed in the window
