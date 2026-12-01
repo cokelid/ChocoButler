@@ -55,7 +55,9 @@ There are several ways to install available upgrades:
 - **Click notification**: Click on the notification popup to install updates
 - **Individual packages**: Right-click → "Outdated Packages" → select specific packages
 
-This will install outdated package updates with administrator privileges. This effectively runs `choco upgrade <packages> --yes` under the covers.
+This will install outdated package updates with administrator privileges (one UAC prompt per run). Each package is upgraded separately, effectively running `choco upgrade <package> --yes`, and a progress window shows the overall progress, the current package and which packages succeeded or failed. A failed package does not stop the run.
+
+The **Cancel** button finishes the current package and skips the rest; a second click (the button then reads **Kill process**) kills the running Chocolatey process, which can leave that package half-installed. Closing the window counts as Cancel.
 
 ### Menu Options
 By right-clicking the ChocoButler icon you can:
@@ -104,6 +106,14 @@ The following settings are available:
     - **Check Interval Hours** By default, ChocoButler checks for outdated packages every 1 hour. You can change how often checks occur by opening the Settings dialog from the system tray menu and adjusting the "Check Interval (hours)" option.
 - **Show Notifications** Control whether notification pop-ups appear when outdated packages are found. This can be toggled on or off in the Settings dialog.
 - **Start with Windows** This setting controls whether ChocoButler will start with windows.
+- **Icon style** Choose how the tray icon looks:
+    - *Original*: the original brown icon, which turns red when updates are available.
+    - *Classic*: like *Original*, but with a more readable brown icon (default).
+    - *Animated*: a monochrome chocolate-bar icon matching the Windows taskbar theme. It shows separate icons for "no updates", "checking" and "updates available", and a spinner (the bar is eaten piece by piece) while upgrading. A checkbox per state colors that icon (green, yellow, yellow, red).
+
+    The settings dialog previews the icons of the selected style.
+- **Language** *System default* (default, follows the Windows display language), *English*, *中文（简体）*, *Español*, *Français*, *Deutsch*, *日本語*, *한국어*, *Português*, *Русский*, *Українська* or *Italiano*. Translations live in `src/assets/translations/Strings.<code>.resx`; to add a language, copy `Strings.resx`, translate the values and add the code to `Loc.Languages`.
+- **Theme** *System default* (default), *Light* or *Dark*. Colors the tray context menu, the settings dialog, message boxes (e.g. About) and the update progress window. *System default* follows the Windows app mode.
 
 
 ## Development

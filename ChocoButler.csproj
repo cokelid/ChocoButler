@@ -1,15 +1,21 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Version>2.0.0</Version>
+    <Version>2.1.0</Version>
     <RootNamespace>ChocoButler</RootNamespace>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable>
-    <ApplicationIcon>icons\chocobutler.ico</ApplicationIcon>
+    <StartupHookSupport>false</StartupHookSupport> <!-- DOTNET_STARTUP_HOOKS of the user must not inject code into the elevated worker -->
+    <ApplicationIcon>src\assets\chocobutler_app.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
-    <EmbeddedResource Include="icons\chocobutler.ico" />
-    <EmbeddedResource Include="icons\chocobutler_red.ico" />
+    <Compile Remove="tests\**" />
+    <EmbeddedResource Remove="tests\**" />
+    <None Remove="tests\**" />
+    <EmbeddedResource Include="src\assets\icons\*.ico" LogicalName="ChocoButler.icons.%(Filename)%(Extension)" />
+    <!-- Translations are read as plain XML at runtime (see Loc.cs): no satellite assemblies, one exe/dll to ship -->
+    <EmbeddedResource Remove="src\assets\translations\*.resx" />
+    <EmbeddedResource Include="src\assets\translations\*.resx" Type="Non-Resx" WithCulture="false" LogicalName="ChocoButler.translations.%(Filename)%(Extension)" />
   </ItemGroup>
-</Project> 
+</Project>

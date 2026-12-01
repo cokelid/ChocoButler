@@ -34,9 +34,10 @@ if ($createStartupShortcut -and (Test-Path $exePath)) {
     Write-Host "Startup shortcut creation skipped due to package parameter." -ForegroundColor Yellow
 }
 
-# Launch ChocoButler after installation if the executable exists
+# Launch ChocoButler after installation if the executable exists.
+# Chocolatey runs elevated: start through explorer.exe so the tray app runs with the normal user token.
 if (Test-Path $exePath) {
-    Start-Process $exePath
+    Start-Process explorer.exe -ArgumentList "`"$exePath`""
     Write-Host "ChocoButler started automatically after installation." -ForegroundColor Green
     Write-Host "`nChocoButler has been installed successfully!" -ForegroundColor Green
     Write-Host "The application will start automatically and appear in your system tray. This can be changed in the settings." -ForegroundColor Cyan
