@@ -1,5 +1,10 @@
 # ChocoButler Changelog
 
+## v2.1.0 (unreleased)
+### Changes
+* Source code moved into `src/` (`views`, `services`, `assets`)
+
+
 ## [[v2.0.0](https://github.com/cokelid/ChocoButler/releases/tag/v2.0.0)] 2025-07-13
 ### Changes
 * Version 2 is a complete rewrite of Chocobutler

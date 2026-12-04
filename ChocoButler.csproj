@@ -6,10 +6,10 @@
     <TargetFramework>net8.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable>
-    <ApplicationIcon>icons\chocobutler.ico</ApplicationIcon>
+    <ApplicationIcon>src\assets\icons\chocobutler.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
-    <EmbeddedResource Include="icons\chocobutler.ico" />
-    <EmbeddedResource Include="icons\chocobutler_red.ico" />
+    <EmbeddedResource Include="src\assets\icons\chocobutler.ico" LogicalName="ChocoButler.icons.chocobutler.ico" />
+    <EmbeddedResource Include="src\assets\icons\chocobutler_red.ico" LogicalName="ChocoButler.icons.chocobutler_red.ico" />
   </ItemGroup>
-</Project> 
+</Project>
