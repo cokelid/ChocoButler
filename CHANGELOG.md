@@ -1,6 +1,11 @@
 # ChocoButler Changelog
 
 ## v2.1.0 (unreleased)
+### Added
+* Updates are now installed package by package with a progress window (overall progress, current package and phase, list of finished and failed packages) instead of one console window
+    * A failed package no longer stops the run; failures are listed in the window
+    * Cancel: first click finishes the current package and skips the rest, second click kills the running Chocolatey process (closing the window counts as Cancel)
+    * Only one UAC prompt per update run
 ### Security
 * The elevated upgrade worker runs the `choco.exe` of the Chocolatey install directory instead of whatever `choco` resolves to via PATH or the working directory
 * Upgrades never install packages that are not installed yet (`--fail-on-not-installed`); package names must start with a letter or digit
