@@ -17,6 +17,13 @@ namespace ChocoButler
         private ToolStripMenuItem checkNowMenuItem;
         private ToolStripMenuItem statusMenuItem;
         private ToolStripMenuItem outdatedPackagesMenuItem;
+        private ToolStripMenuItem settingsMenuItem;
+        private ToolStripMenuItem exitMenuItem;
+        private ToolStripMenuItem advancedMenuItem;
+        private ToolStripMenuItem openReadmeMenuItem;
+        private ToolStripMenuItem openLogMenuItem;
+        private ToolStripMenuItem openGuiMenuItem;
+        private ToolStripMenuItem aboutMenuItem;
         private List<(string Name, string FullName, string Current, string Available)> updatablePackages = new List<(string, string, string, string)>();
         private DateTime? lastCheckStarted = null;
         private DateTime? lastCheckCompleted = null;
@@ -35,24 +42,25 @@ namespace ChocoButler
             // Load settings
             appSettings = SettingsManager.Load();
             ThemeService.Current = appSettings.Theme;
+            Loc.Use(appSettings.Language);
 
             // Create context menu
             var contextMenu = new ContextMenuStrip();
-            installUpdatesMenuItem = new ToolStripMenuItem($"Install updates ({updatablePackages.Count})...");
+            installUpdatesMenuItem = new ToolStripMenuItem();
             installUpdatesMenuItem.Enabled = false;
             installUpdatesMenuItem.Click += InstallUpdates_Click;
 
             statusMenuItem = new ToolStripMenuItem();
             statusMenuItem.Enabled = false;
 
-            outdatedPackagesMenuItem = new ToolStripMenuItem("Outdated packages");
+            outdatedPackagesMenuItem = new ToolStripMenuItem();
             outdatedPackagesMenuItem.Enabled = false;
 
-            checkNowMenuItem = new ToolStripMenuItem("Check for outdated packages now", null, CheckNow_Click);
-            var settingsMenuItem = new ToolStripMenuItem("Settings...", null, Settings_Click);
-            var exitMenuItem = new ToolStripMenuItem("Exit", null, Exit_Click);
+            checkNowMenuItem = new ToolStripMenuItem("", null, CheckNow_Click);
+            settingsMenuItem = new ToolStripMenuItem("", null, Settings_Click);
+            exitMenuItem = new ToolStripMenuItem("", null, Exit_Click);
 
-            var advancedMenuItem = new ToolStripMenuItem("Advanced");
+            advancedMenuItem = new ToolStripMenuItem();
 
             // Version label (greyed out)
             var versionObj = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
@@ -64,21 +72,21 @@ namespace ChocoButler
             versionLabel.Enabled = false;
 
             // Advanced submenu items
-            var openReadmeMenuItem = new ToolStripMenuItem("Open ChocoButler README (on web)", null, OpenReadme_Click);
+            openReadmeMenuItem = new ToolStripMenuItem("", null, OpenReadme_Click);
             var logFilePath = System.IO.Path.Combine(Environment.GetEnvironmentVariable("ProgramData") ?? "C:/ProgramData", "chocolatey", "logs", "chocolatey.log");
             var logFileExists = System.IO.File.Exists(logFilePath);
-            var openLogMenuItem = new ToolStripMenuItem(logFileExists ? "Open Chocolatey log file" : "(Chocolatey log file not found?)", null, OpenLog_Click)
+            openLogMenuItem = new ToolStripMenuItem("", null, OpenLog_Click)
             {
                 Enabled = logFileExists
             };
 
             var chocolateyGuiExe = FindChocolateyGuiExe();
-            var openGuiMenuItem = new ToolStripMenuItem(chocolateyGuiExe != null ? "Open Chocolatey GUI" : "(Chocolatey GUI not found)", null, OpenGui_Click)
+            openGuiMenuItem = new ToolStripMenuItem("", null, OpenGui_Click)
             {
                 Enabled = chocolateyGuiExe != null
             };
 
-            var aboutMenuItem = new ToolStripMenuItem("About", null, About_Click);
+            aboutMenuItem = new ToolStripMenuItem("", null, About_Click);
 
             advancedMenuItem.DropDownItems.Add(versionLabel);
             advancedMenuItem.DropDownItems.Add(new ToolStripSeparator());
@@ -114,6 +122,7 @@ namespace ChocoButler
             trayIcon.DoubleClick += TrayIcon_DoubleClick;
             trayIcon.BalloonTipClicked += TrayIcon_BalloonTipClicked;
 
+            ApplyMenuTexts();
             // Now it's safe to call this:
             UpdateStatusMenuItem();
 
@@ -161,6 +170,8 @@ namespace ChocoButler
                 // Update settings
                 appSettings = settingsForm.GetUpdatedSettings();
                 ThemeService.Current = appSettings.Theme;
+                Loc.Use(appSettings.Language);
+                ApplyMenuTexts();
                 UpdateStatusMenuItem();
                 iconService.ApplySettings(appSettings);
                 // Only update timer if interval or periodic setting changed
@@ -191,28 +202,43 @@ namespace ChocoButler
             Application.Exit();
         }
 
+        // Menu texts in the current language. Called at start and after the language setting has changed.
+        private void ApplyMenuTexts()
+        {
+            outdatedPackagesMenuItem.Text = Loc.T("Menu.OutdatedPackages");
+            checkNowMenuItem.Text = Loc.T("Menu.CheckNow");
+            settingsMenuItem.Text = Loc.T("Menu.Settings");
+            exitMenuItem.Text = Loc.T("Menu.Exit");
+            advancedMenuItem.Text = Loc.T("Menu.Advanced");
+            openReadmeMenuItem.Text = Loc.T("Menu.OpenReadme");
+            openLogMenuItem.Text = Loc.T(openLogMenuItem.Enabled ? "Menu.OpenLog" : "Menu.LogNotFound");
+            openGuiMenuItem.Text = Loc.T(openGuiMenuItem.Enabled ? "Menu.OpenGui" : "Menu.GuiNotFound");
+            aboutMenuItem.Text = Loc.T("Menu.About");
+            installUpdatesMenuItem.Text = Loc.T("Menu.InstallUpdates", updatablePackages.Count);
+        }
+
         private void UpdateStatusMenuItem()
         {
             string statusLine;
             string timeLine;
             if (isUpdating)
             {
-                statusLine = (updateTotal == 1 ? $"Updating {Math.Max(updateCurrent, 1)}/{updateTotal} package" : $"Updating {Math.Max(updateCurrent, 1)}/{updateTotal} packages");
-                timeLine = lastUpdateStarted.HasValue ? $"Started at: {lastUpdateStarted.Value}" : "Starting update...";
+                statusLine = Loc.Plural("Status.Updating", updateTotal, Math.Max(updateCurrent, 1), updateTotal);
+                timeLine = lastUpdateStarted.HasValue ? Loc.T("Status.StartedAt", lastUpdateStarted.Value) : Loc.T("Status.StartingUpdate");
             }
             else if (isChecking)
             {
-                statusLine = "Checking for outdated packages...";
-                timeLine = lastCheckStarted.HasValue ? $"Check started: {lastCheckStarted.Value}" : "Check started...";
+                statusLine = Loc.T("Status.Checking");
+                timeLine = lastCheckStarted.HasValue ? Loc.T("Status.CheckStartedAt", lastCheckStarted.Value) : Loc.T("Status.CheckStarted");
             }
             else if (lastCheckCompleted.HasValue)
             {
-                statusLine = updatablePackages.Count == 0 ? "No outdated packages" : (updatablePackages.Count == 1 ? $"{updatablePackages.Count} outdated package" : $"{updatablePackages.Count} outdated packages");
-                timeLine = $"Last checked: {lastCheckCompleted.Value}";
+                statusLine = updatablePackages.Count == 0 ? Loc.T("Status.NoOutdated") : Loc.Plural("Status.Outdated", updatablePackages.Count, updatablePackages.Count);
+                timeLine = Loc.T("Status.LastChecked", lastCheckCompleted.Value);
             }
             else
             {
-                statusLine = "No check performed yet";
+                statusLine = Loc.T("Status.NoCheckYet");
                 timeLine = "";
             }
             statusMenuItem.Text = statusLine + "\n" + timeLine;
@@ -229,19 +255,19 @@ namespace ChocoButler
         {
             if (isUpdating)
             {
-                trayIcon.Text = $"ChocoButler - Updating {Math.Max(updateCurrent, 1)}/{updateTotal}";
+                trayIcon.Text = Loc.T("Tip.Updating", Math.Max(updateCurrent, 1), updateTotal);
             }
             else if (isChecking)
             {
-                trayIcon.Text = "ChocoButler - Checking for outdated packages...";
+                trayIcon.Text = Loc.T("Tip.Checking");
             }
             else if (updatablePackages.Count > 0)
             {
-                trayIcon.Text = (updatablePackages.Count == 1 ? $"ChocoButler - {updatablePackages.Count} update available" : $"ChocoButler - {updatablePackages.Count} updates available");
+                trayIcon.Text = Loc.Plural("Tip.UpdatesAvailable", updatablePackages.Count, updatablePackages.Count);
             }
             else
             {
-                trayIcon.Text = "ChocoButler - No updates available";
+                trayIcon.Text = Loc.T("Tip.NoUpdates");
             }
         }
 
@@ -303,7 +329,7 @@ namespace ChocoButler
                 var packages = await Task.Run(FetchOutdatedPackages);
                 if (packages == null)
                 {
-                    ThemedMessageBox.Show("Unable to check for updates. Please check your internet connection and try again.", "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    ThemedMessageBox.Show(Loc.T("Msg.CheckFailedNetwork"), "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
 
@@ -314,7 +340,7 @@ namespace ChocoButler
             catch (Exception ex)
             {
                 Console.WriteLine($"[{DateTime.Now:G}] Error during check: {ex.Message}");
-                trayIcon.ShowBalloonTip(5000, "ChocoButler", $"Error checking for updates: {ex.Message}", ToolTipIcon.Error);
+                trayIcon.ShowBalloonTip(5000, "ChocoButler", Loc.T("Msg.CheckError", ex.Message), ToolTipIcon.Error);
             }
             finally
             {
@@ -332,7 +358,7 @@ namespace ChocoButler
                 Console.WriteLine($"[{DateTime.Now:G}] Next check at: {(appSettings.PeriodicChecksEnabled ? DateTime.Now.AddHours(appSettings.CheckIntervalHours).ToString("G") : "(disabled)")}");
             }
 
-            installUpdatesMenuItem!.Text = $"Install updates ({updatablePackages.Count})...";
+            installUpdatesMenuItem!.Text = Loc.T("Menu.InstallUpdates", updatablePackages.Count);
             installUpdatesMenuItem.Enabled = updatablePackages.Count > 0 && !isUpdating;
 
             if (updatablePackages.Count > 0)
@@ -340,7 +366,7 @@ namespace ChocoButler
                 var packageList = string.Join(", ", updatablePackages.Select(pkg => pkg.FullName));
                 if (appSettings.ShowNotifications)
                 {
-                    trayIcon.ShowBalloonTip(5000, "Chocolatey outdated packages", (updatablePackages.Count == 1 ? $"{updatablePackages.Count} outdated package:\n{packageList}" : $"{updatablePackages.Count} outdated packages:\n{packageList}"), ToolTipIcon.Info);
+                    trayIcon.ShowBalloonTip(5000, Loc.T("Balloon.Title"), Loc.Plural("Balloon.Body", updatablePackages.Count, updatablePackages.Count, packageList), ToolTipIcon.Info);
                 }
             }
         }
@@ -401,7 +427,8 @@ namespace ChocoButler
             if (packageCount > 0)
             {
                 Console.WriteLine($"[{DateTime.Now:G}] User initiated update for {packageCount} package(s).");
-                var msg = (packageCount == 1 ? $"Proceed with {packageCount} package upgrade?\n\n{string.Join("\n", packages.Select(pkg => $"• {pkg.FullName}  [{pkg.Name} → {pkg.Available}]"))}" : $"Proceed with {packageCount} package upgrades?\n\n{string.Join("\n", packages.Select(pkg => $"• {pkg.FullName}  [{pkg.Name} → {pkg.Available}]"))}");
+                var msg = Loc.Plural("Msg.ConfirmUpgrade", packageCount, packageCount,
+                    string.Join("\n", packages.Select(pkg => $"• {pkg.FullName}  [{pkg.Name} → {pkg.Available}]")));
                 var result = ThemedMessageBox.Show(msg, "ChocoButler", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                 if (result == DialogResult.Yes)
                 {
@@ -413,7 +440,7 @@ namespace ChocoButler
                     }
                     if (isChecking)
                     {
-                        ThemedMessageBox.Show("A check for outdated packages is currently running. Please try again when it has finished.", "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        ThemedMessageBox.Show(Loc.T("Msg.CheckRunning"), "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         return;
                     }
                     BeginUpgrade(packages);
@@ -422,7 +449,7 @@ namespace ChocoButler
             }
             else
             {
-                ThemedMessageBox.Show("No updates available.", "ChocoButler");
+                ThemedMessageBox.Show(Loc.T("Msg.NoUpdates"), "ChocoButler");
             }
         }
 
@@ -439,13 +466,13 @@ namespace ChocoButler
             {
                 // The operation was canceled by the user (UAC prompt declined)
                 session.Dispose();
-                ThemedMessageBox.Show("Upgrade cancelled (administrator permission was not granted).", "ChocoButler");
+                ThemedMessageBox.Show(Loc.T("Msg.UacDeclined"), "ChocoButler");
                 return;
             }
             catch (Exception ex)
             {
                 session.Dispose();
-                ThemedMessageBox.Show($"Error running upgrade: {ex.Message}", "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ThemedMessageBox.Show(Loc.T("Msg.UpgradeError", ex.Message), "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -528,7 +555,7 @@ namespace ChocoButler
         private void EditSettings_Click(object? sender, EventArgs e)
         {
             // TODO: Open settings file in default editor
-            ThemedMessageBox.Show("Open settings file (not yet implemented)", "ChocoButler");
+            ThemedMessageBox.Show(Loc.T("Msg.SettingsFileNotImplemented"), "ChocoButler");
         }
         private void OpenReadme_Click(object? sender, EventArgs e)
         {
@@ -542,7 +569,7 @@ namespace ChocoButler
             }
             catch (Exception ex)
             {
-                ThemedMessageBox.Show($"Failed to open README: {ex.Message}", "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ThemedMessageBox.Show(Loc.T("Msg.OpenReadmeFailed", ex.Message), "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         private void OpenLog_Click(object? sender, EventArgs e)
@@ -560,12 +587,12 @@ namespace ChocoButler
                 }
                 catch (Exception ex)
                 {
-                    ThemedMessageBox.Show($"Failed to open log file: {ex.Message}", "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    ThemedMessageBox.Show(Loc.T("Msg.OpenLogFailed", ex.Message), "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
             else
             {
-                ThemedMessageBox.Show("Chocolatey log file not found.", "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                ThemedMessageBox.Show(Loc.T("Msg.LogNotFound"), "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
         private void OpenGui_Click(object? sender, EventArgs e)
@@ -583,12 +610,12 @@ namespace ChocoButler
                 }
                 catch (Exception ex)
                 {
-                    ThemedMessageBox.Show($"Failed to open Chocolatey GUI: {ex.Message}", "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    ThemedMessageBox.Show(Loc.T("Msg.OpenGuiFailed", ex.Message), "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
             else
             {
-                ThemedMessageBox.Show("Chocolatey GUI executable not found.", "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                ThemedMessageBox.Show(Loc.T("Msg.GuiNotFound"), "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
         
@@ -602,7 +629,7 @@ namespace ChocoButler
             var programData = Environment.GetEnvironmentVariable("ProgramData") ?? "C:/ProgramData";
             if (string.IsNullOrEmpty(programFilesX86) || string.IsNullOrEmpty(programFiles) || string.IsNullOrEmpty(localAppData) || string.IsNullOrEmpty(programData))
             {
-                ThemedMessageBox.Show("Could not determine one or more required system folders.", "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ThemedMessageBox.Show(Loc.T("Msg.NoSystemFolders"), "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return null;
             }
             var possiblePaths = new[]
@@ -631,14 +658,14 @@ namespace ChocoButler
                 string? startupFolder = Environment.GetFolderPath(Environment.SpecialFolder.Startup);
                 if (string.IsNullOrEmpty(startupFolder))
                 {
-                    ThemedMessageBox.Show("Could not determine the Windows Startup folder.", "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    ThemedMessageBox.Show(Loc.T("Msg.NoStartupFolder"), "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
                 string shortcutPath = Path.Combine(startupFolder, "ChocoButler.lnk");
                 string? exePath = System.Windows.Forms.Application.ExecutablePath;
                 if (string.IsNullOrEmpty(exePath))
                 {
-                    ThemedMessageBox.Show("Could not determine the application executable path.", "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    ThemedMessageBox.Show(Loc.T("Msg.NoExePath"), "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
                 if (enable)
@@ -646,19 +673,19 @@ namespace ChocoButler
                     Type? shellType = Type.GetTypeFromProgID("WScript.Shell");
                     if (shellType == null)
                     {
-                        ThemedMessageBox.Show("Could not access WScript.Shell COM object.", "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        ThemedMessageBox.Show(Loc.T("Msg.NoWScript"), "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
                     }
                     dynamic? shell = Activator.CreateInstance(shellType);
                     if (shell == null)
                     {
-                        ThemedMessageBox.Show("Failed to create WScript.Shell COM object. Cannot create startup shortcut.", "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        ThemedMessageBox.Show(Loc.T("Msg.NoWScriptCreate"), "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
                     }
                     dynamic? shortcut = shell.CreateShortcut(shortcutPath);
                     if (shortcut == null)
                     {
-                        ThemedMessageBox.Show("Failed to create shortcut object. Cannot create startup shortcut.", "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        ThemedMessageBox.Show(Loc.T("Msg.NoShortcutObject"), "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
                     }
                     shortcut.TargetPath = exePath;
@@ -677,7 +704,7 @@ namespace ChocoButler
             }
             catch (Exception ex)
             {
-                ThemedMessageBox.Show($"Error updating startup shortcut: {ex.Message}", "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ThemedMessageBox.Show(Loc.T("Msg.StartupShortcutError", ex.Message), "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 Console.WriteLine($"[{DateTime.Now:G}] Error updating startup shortcut: {ex.Message}");
             }
         }
@@ -689,7 +716,7 @@ namespace ChocoButler
                 ? $"{versionObj.Major}.{versionObj.Minor}.{versionObj.Build}"
                 : "v?";            
             string githubUrl = "https://github.com/cokelid/ChocoButler";
-            var result = ThemedMessageBox.Show($"ChocoButler\nVersion: {version}\n\nA Windows system tray app for monitoring and updating Chocolatey packages.\n\nGitHub: {githubUrl}\n\n© 2025 Cokelid (https://github.com/cokelid)\n\nThis program comes with ABSOLUTELY NO WARRANTY.\nIt is released under the GPL-3.0 licence.\n\nOpen GitHub page?", "About ChocoButler", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+            var result = ThemedMessageBox.Show(Loc.T("Msg.About.Body", version, githubUrl), Loc.T("Msg.About.Title"), MessageBoxButtons.YesNo, MessageBoxIcon.Information);
             if (result == DialogResult.Yes)
             {
                 try
@@ -702,7 +729,7 @@ namespace ChocoButler
                 }
                 catch (Exception ex)
                 {
-                    ThemedMessageBox.Show($"Failed to open GitHub page: {ex.Message}", "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    ThemedMessageBox.Show(Loc.T("Msg.OpenGitHubFailed", ex.Message), "ChocoButler", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }

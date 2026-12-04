@@ -16,10 +16,11 @@ namespace ChocoButler
         private CheckBox periodicChecksCheckBox = null!;
         private ComboBox iconStyleComboBox = null!;
         private ComboBox themeComboBox = null!;
+        private ComboBox languageComboBox = null!;
         private Label checkIntervalLabel = null!;
         private Label hoursLabel = null!;
         private static readonly TrayState[] PreviewStates = { TrayState.Idle, TrayState.Checking, TrayState.Installing, TrayState.UpdatesAvailable };
-        private static readonly string[] PreviewNames = { "No updates", "Checking", "Installing", "Updates found" };
+        private static readonly string[] PreviewKeys = { "Preview.Idle", "Preview.Checking", "Preview.Installing", "Preview.Updates" };
         private readonly PictureBox[] previewTiles = new PictureBox[PreviewStates.Length];
         private readonly Label[] previewCaptions = new Label[PreviewStates.Length];
         private readonly CheckBox[] colorCheckBoxes = new CheckBox[PreviewStates.Length];
@@ -37,7 +38,7 @@ namespace ChocoButler
 
         private void InitializeComponents()
         {
-            this.Text = "ChocoButler Settings";
+            this.Text = Loc.T("Settings.Title");
             this.ClientSize = new System.Drawing.Size(420, 300); // Width and height are adjusted below to the content
             this.FormBorderStyle = FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
@@ -50,7 +51,7 @@ namespace ChocoButler
             // Periodic checks checkbox (now at the top)
             periodicChecksCheckBox = new CheckBox
             {
-                Text = "Periodically check for updates",
+                Text = Loc.T("Settings.Periodic"),
                 Location = new System.Drawing.Point(20, y),
                 AutoSize = true,
                 Checked = true
@@ -61,7 +62,7 @@ namespace ChocoButler
             // Check interval label and numeric
             checkIntervalLabel = new Label
             {
-                Text = "Check for updates every:",
+                Text = Loc.T("Settings.CheckEvery"),
                 Location = new System.Drawing.Point(20, y),
                 AutoSize = true
             };
@@ -77,7 +78,7 @@ namespace ChocoButler
 
             hoursLabel = new Label
             {
-                Text = "hours",
+                Text = Loc.T("Settings.Hours"),
                 Location = new System.Drawing.Point(checkIntervalNumeric.Right + 10, y),
                 AutoSize = true
             };
@@ -86,7 +87,7 @@ namespace ChocoButler
             // Show notifications checkbox
             showNotificationsCheckBox = new CheckBox
             {
-                Text = "Show notifications when updates are available",
+                Text = Loc.T("Settings.ShowNotifications"),
                 Location = new System.Drawing.Point(20, y),
                 AutoSize = true,
                 Checked = true
@@ -96,7 +97,7 @@ namespace ChocoButler
             // Start with Windows checkbox
             startWithWindowsCheckBox = new CheckBox
             {
-                Text = "Start with Windows",
+                Text = Loc.T("Settings.StartWithWindows"),
                 Location = new System.Drawing.Point(20, y),
                 AutoSize = true,
                 // This setting is not stored in the settings file, but reflects the state of the Windows Startup folder.
@@ -105,9 +106,10 @@ namespace ChocoButler
             y += spacing;
 
             // The dropdowns share one label column, as wide as the longest (translated) label
-            var iconStyleLabel = new Label { Text = "Icon style:", AutoSize = true };
-            var themeLabel = new Label { Text = "Theme:", AutoSize = true };
-            int comboX = 20 + Math.Max(iconStyleLabel.PreferredWidth, themeLabel.PreferredWidth) + 10;
+            var iconStyleLabel = new Label { Text = Loc.T("Settings.IconStyle"), AutoSize = true };
+            var themeLabel = new Label { Text = Loc.T("Settings.Theme"), AutoSize = true };
+            var languageLabel = new Label { Text = Loc.T("Settings.Language"), AutoSize = true };
+            int comboX = 20 + Math.Max(iconStyleLabel.PreferredWidth, Math.Max(themeLabel.PreferredWidth, languageLabel.PreferredWidth)) + 10;
 
             // Icon style dropdown (order matches the IconStyle enum)
             iconStyleLabel.Location = new System.Drawing.Point(20, y + 3);
@@ -117,7 +119,7 @@ namespace ChocoButler
                 Size = new System.Drawing.Size(200, 21),
                 DropDownStyle = ComboBoxStyle.DropDownList
             };
-            iconStyleComboBox.Items.AddRange(new object[] { "Original", "Classic", "Animated" });
+            iconStyleComboBox.Items.AddRange(new object[] { Loc.T("Settings.Style.Original"), Loc.T("Settings.Style.Classic"), Loc.T("Settings.Style.Animated") });
             iconStyleComboBox.SelectedIndexChanged += (s, e) => UpdatePreview();
             y += spacing;
 
@@ -129,8 +131,21 @@ namespace ChocoButler
                 Size = new System.Drawing.Size(200, 21),
                 DropDownStyle = ComboBoxStyle.DropDownList
             };
-            themeComboBox.Items.AddRange(new object[] { "System default", "Light", "Dark" });
+            themeComboBox.Items.AddRange(new object[] { Loc.T("Settings.Theme.System"), Loc.T("Settings.Theme.Light"), Loc.T("Settings.Theme.Dark") });
             themeComboBox.SelectedIndexChanged += (s, e) => ThemeService.ApplyToForm(this, ThemeService.IsLight((AppTheme)themeComboBox.SelectedIndex));
+            y += spacing;
+
+            // Language dropdown: first entry follows Windows, then the languages of Loc.Languages (names in their own language).
+            // Takes effect after saving.
+            languageLabel.Location = new System.Drawing.Point(20, y + 3);
+            languageComboBox = new ComboBox
+            {
+                Location = new System.Drawing.Point(comboX, y),
+                Size = new System.Drawing.Size(200, 21),
+                DropDownStyle = ComboBoxStyle.DropDownList
+            };
+            languageComboBox.Items.Add(Loc.T("Settings.Language.System"));
+            foreach (var (_, nativeName) in Loc.Languages) languageComboBox.Items.Add(nativeName);
             y += spacing;
 
             // Preview of the icons per state on a tile in the taskbar color. The checkboxes only apply to "Animated".
@@ -154,7 +169,7 @@ namespace ChocoButler
                 };
                 colorCheckBoxes[i] = new CheckBox
                 {
-                    Text = "Color",
+                    Text = Loc.T("Settings.Color"),
                     Location = new System.Drawing.Point(x + 18, y + 108),
                     AutoSize = true
                 };
@@ -175,7 +190,7 @@ namespace ChocoButler
             // Buttons (positioned below, once the width is known)
             saveButton = new Button
             {
-                Text = "Save",
+                Text = Loc.T("Settings.Save"),
                 Size = new System.Drawing.Size(90, 25),
                 DialogResult = DialogResult.OK
             };
@@ -183,7 +198,7 @@ namespace ChocoButler
 
             cancelButton = new Button
             {
-                Text = "Cancel",
+                Text = Loc.T("Btn.Cancel"),
                 Size = new System.Drawing.Size(90, 25),
                 DialogResult = DialogResult.Cancel
             };
@@ -201,6 +216,8 @@ namespace ChocoButler
                 iconStyleComboBox,
                 themeLabel,
                 themeComboBox,
+                languageLabel,
+                languageComboBox,
                 saveButton,
                 cancelButton
             });
@@ -229,6 +246,8 @@ namespace ChocoButler
             periodicChecksCheckBox.Checked = settings.PeriodicChecksEnabled;
             iconStyleComboBox.SelectedIndex = Math.Min((int)settings.IconStyle, iconStyleComboBox.Items.Count - 1);
             themeComboBox.SelectedIndex = Math.Min((int)settings.Theme, themeComboBox.Items.Count - 1);
+            int languageIndex = Array.FindIndex(Loc.Languages, l => string.Equals(l.Code, settings.Language, StringComparison.OrdinalIgnoreCase));
+            languageComboBox.SelectedIndex = languageIndex + 1; // 0 = system default
             colorCheckBoxes[0].Checked = settings.ColorNormal;
             colorCheckBoxes[1].Checked = settings.ColorChecking;
             colorCheckBoxes[2].Checked = settings.ColorInstalling;
@@ -245,7 +264,7 @@ namespace ChocoButler
             {
                 colorCheckBoxes[i].Enabled = style == IconStyle.Animated;
                 string? resource = IconCatalog.GetResourceName(style, PreviewStates[i], colorCheckBoxes[i].Checked, previewFrame, light);
-                previewCaptions[i].Text = resource == null ? $"{PreviewNames[i]}{Environment.NewLine}{"(keeps icon)"}" : PreviewNames[i];
+                previewCaptions[i].Text = resource == null ? $"{Loc.T(PreviewKeys[i])}{Environment.NewLine}{Loc.T("Preview.KeepsIcon")}" : Loc.T(PreviewKeys[i]);
                 if (resource == previewResources[i]) continue;
 
                 previewResources[i] = resource;
@@ -270,6 +289,7 @@ namespace ChocoButler
             settings.PeriodicChecksEnabled = periodicChecksCheckBox.Checked;
             settings.IconStyle = (IconStyle)iconStyleComboBox.SelectedIndex;
             settings.Theme = (AppTheme)themeComboBox.SelectedIndex;
+            settings.Language = languageComboBox.SelectedIndex <= 0 ? Loc.SystemLanguage : Loc.Languages[languageComboBox.SelectedIndex - 1].Code;
             settings.ColorNormal = colorCheckBoxes[0].Checked;
             settings.ColorChecking = colorCheckBoxes[1].Checked;
             settings.ColorInstalling = colorCheckBoxes[2].Checked;

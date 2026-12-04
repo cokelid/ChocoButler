@@ -74,7 +74,7 @@ namespace ChocoButler
                 {
                     var button = new Button
                     {
-                        Text = results[i] switch { DialogResult.Yes => "Yes", DialogResult.No => "No", DialogResult.Cancel => "Cancel", _ => "OK" },
+                        Text = Loc.T(results[i] switch { DialogResult.Yes => "Btn.Yes", DialogResult.No => "Btn.No", DialogResult.Cancel => "Btn.Cancel", _ => "Btn.OK" }),
                         DialogResult = results[i],
                         Size = new Size(75, 25),
                         Location = new Point(width - margin - (results.Length - i) * 87 + 12, 14)

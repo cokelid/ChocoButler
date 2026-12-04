@@ -44,7 +44,7 @@ namespace ChocoButler
             var sid = WindowsIdentity.GetCurrent().User!.Value;
             worker = Process.Start(new ProcessStartInfo(workerPath)
             {
-                Arguments = UpgradeWorker.BuildArguments(pipeName, sid, Environment.ProcessId, packages.Select(p => p.Name)),
+                Arguments = UpgradeWorker.BuildArguments(pipeName, sid, Environment.ProcessId, Loc.Code, packages.Select(p => p.Name)),
                 UseShellExecute = elevate,
                 Verb = elevate ? "runas" : ""
             });
@@ -68,13 +68,13 @@ namespace ChocoButler
                 client = new NamedPipeClientStream(".", pipeName, PipeDirection.InOut, PipeOptions.Asynchronous);
                 if (!await ConnectAsync().ConfigureAwait(false))
                 {
-                    FinishUnexpectedly("Could not connect to the upgrade worker.");
+                    FinishUnexpectedly(Loc.T("Session.CouldNotConnect"));
                     return;
                 }
                 if (!PipePeer.ServerIsWorker(client, WorkerPid()))
                 {
                     client.Dispose();
-                    FinishUnexpectedly("The pipe is not served by the upgrade worker.");
+                    FinishUnexpectedly(Loc.T("Session.NotServed"));
                     return;
                 }
 
@@ -92,11 +92,11 @@ namespace ChocoButler
                     var ev = UpgradeWire.Deserialize(line);
                     if (ev != null) Raise(ev);
                 }
-                FinishUnexpectedly("The upgrade worker ended unexpectedly.");
+                FinishUnexpectedly(Loc.T("Session.Ended"));
             }
             catch (Exception ex) when (ex is IOException or ObjectDisposedException or InvalidOperationException)
             {
-                if (!disposed) FinishUnexpectedly("The connection to the upgrade worker was lost.");
+                if (!disposed) FinishUnexpectedly(Loc.T("Session.Lost"));
             }
             catch (Exception ex)
             {

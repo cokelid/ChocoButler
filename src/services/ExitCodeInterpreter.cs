@@ -7,14 +7,14 @@ namespace ChocoButler
         {
             return exitCode switch
             {
-                0 => (PackageOutcome.Succeeded, "Upgrade completed successfully."),
-                3010 => (PackageOutcome.SucceededRebootRequired, "Upgrade successful. Reboot required. (Exit code 3010)"),
-                1641 => (PackageOutcome.SucceededRebootRequired, "Upgrade successful. Reboot initiated. (Exit code 1641)"),
-                350 => (PackageOutcome.Failed, "Pending reboot detected, no action has occurred. (Exit code 350)"),
-                1604 => (PackageOutcome.Failed, "Install suspended, incomplete. (Exit code 1604)"),
-                -999 => (PackageOutcome.Failed, "Cancelled. Admin rights required! (Exit code -999)"),
-                -1 => (PackageOutcome.Failed, "Error occurred during upgrade. Update manually. (Exit code -1)"),
-                _ => (PackageOutcome.Failed, $"Unknown error. Exit code: {exitCode}. Open Log File for details (under Advanced menu)")
+                0 => (PackageOutcome.Succeeded, Loc.T("Exit.Success")),
+                3010 => (PackageOutcome.SucceededRebootRequired, Loc.T("Exit.3010")),
+                1641 => (PackageOutcome.SucceededRebootRequired, Loc.T("Exit.1641")),
+                350 => (PackageOutcome.Failed, Loc.T("Exit.350")),
+                1604 => (PackageOutcome.Failed, Loc.T("Exit.1604")),
+                -999 => (PackageOutcome.Failed, Loc.T("Exit.Minus999")),
+                -1 => (PackageOutcome.Failed, Loc.T("Exit.Minus1")),
+                _ => (PackageOutcome.Failed, Loc.T("Exit.Unknown", exitCode))
             };
         }
     }
