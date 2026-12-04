@@ -112,6 +112,7 @@ The following settings are available:
     - *Animated*: a monochrome chocolate-bar icon matching the Windows taskbar theme. It shows separate icons for "no updates", "checking" and "updates available", and a spinner (the bar is eaten piece by piece) while upgrading. A checkbox per state colors that icon (green, yellow, yellow, red).
 
     The settings dialog previews the icons of the selected style.
+- **Theme** *System default* (default), *Light* or *Dark*. Colors the tray context menu, the settings dialog, message boxes (e.g. About) and the update progress window. *System default* follows the Windows app mode.
 
 
 ## Development

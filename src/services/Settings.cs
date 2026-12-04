@@ -18,6 +18,8 @@ namespace ChocoButler
         public bool ColorChecking { get; set; } = false;
         public bool ColorInstalling { get; set; } = false;
         public bool ColorUpdates { get; set; } = false;
+        [JsonConverter(typeof(JsonStringEnumConverter))]
+        public AppTheme Theme { get; set; } = AppTheme.System; // Light/dark of the tray menu and the upgrade window
         public bool ShowUpgradeList { get; set; } = true; // "Show list" in the upgrade progress window
     }
 

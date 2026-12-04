@@ -15,6 +15,7 @@ namespace ChocoButler
         private Button cancelButton = null!;
         private CheckBox periodicChecksCheckBox = null!;
         private ComboBox iconStyleComboBox = null!;
+        private ComboBox themeComboBox = null!;
         private Label checkIntervalLabel = null!;
         private Label hoursLabel = null!;
         private static readonly TrayState[] PreviewStates = { TrayState.Idle, TrayState.Checking, TrayState.Installing, TrayState.UpdatesAvailable };
@@ -31,6 +32,7 @@ namespace ChocoButler
             settings = currentSettings;
             InitializeComponents();
             LoadSettings();
+            ThemeService.ApplyToForm(this, ThemeService.IsLight(settings.Theme));
         }
 
         private void InitializeComponents()
@@ -102,8 +104,10 @@ namespace ChocoButler
             };
             y += spacing;
 
+            // The dropdowns share one label column, as wide as the longest (translated) label
             var iconStyleLabel = new Label { Text = "Icon style:", AutoSize = true };
-            int comboX = 20 + iconStyleLabel.PreferredWidth + 10;
+            var themeLabel = new Label { Text = "Theme:", AutoSize = true };
+            int comboX = 20 + Math.Max(iconStyleLabel.PreferredWidth, themeLabel.PreferredWidth) + 10;
 
             // Icon style dropdown (order matches the IconStyle enum)
             iconStyleLabel.Location = new System.Drawing.Point(20, y + 3);
@@ -115,6 +119,18 @@ namespace ChocoButler
             };
             iconStyleComboBox.Items.AddRange(new object[] { "Original", "Classic", "Animated" });
             iconStyleComboBox.SelectedIndexChanged += (s, e) => UpdatePreview();
+            y += spacing;
+
+            // Theme dropdown (order matches the AppTheme enum): applies to the tray menu and the upgrade window
+            themeLabel.Location = new System.Drawing.Point(20, y + 3);
+            themeComboBox = new ComboBox
+            {
+                Location = new System.Drawing.Point(comboX, y),
+                Size = new System.Drawing.Size(200, 21),
+                DropDownStyle = ComboBoxStyle.DropDownList
+            };
+            themeComboBox.Items.AddRange(new object[] { "System default", "Light", "Dark" });
+            themeComboBox.SelectedIndexChanged += (s, e) => ThemeService.ApplyToForm(this, ThemeService.IsLight((AppTheme)themeComboBox.SelectedIndex));
             y += spacing;
 
             // Preview of the icons per state on a tile in the taskbar color. The checkboxes only apply to "Animated".
@@ -183,6 +199,8 @@ namespace ChocoButler
                 startWithWindowsCheckBox,
                 iconStyleLabel,
                 iconStyleComboBox,
+                themeLabel,
+                themeComboBox,
                 saveButton,
                 cancelButton
             });
@@ -210,6 +228,7 @@ namespace ChocoButler
             showNotificationsCheckBox.Checked = settings.ShowNotifications;
             periodicChecksCheckBox.Checked = settings.PeriodicChecksEnabled;
             iconStyleComboBox.SelectedIndex = Math.Min((int)settings.IconStyle, iconStyleComboBox.Items.Count - 1);
+            themeComboBox.SelectedIndex = Math.Min((int)settings.Theme, themeComboBox.Items.Count - 1);
             colorCheckBoxes[0].Checked = settings.ColorNormal;
             colorCheckBoxes[1].Checked = settings.ColorChecking;
             colorCheckBoxes[2].Checked = settings.ColorInstalling;
@@ -250,6 +269,7 @@ namespace ChocoButler
             settings.ShowNotifications = showNotificationsCheckBox.Checked;
             settings.PeriodicChecksEnabled = periodicChecksCheckBox.Checked;
             settings.IconStyle = (IconStyle)iconStyleComboBox.SelectedIndex;
+            settings.Theme = (AppTheme)themeComboBox.SelectedIndex;
             settings.ColorNormal = colorCheckBoxes[0].Checked;
             settings.ColorChecking = colorCheckBoxes[1].Checked;
             settings.ColorInstalling = colorCheckBoxes[2].Checked;
