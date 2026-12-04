@@ -18,7 +18,11 @@ namespace ChocoButler
         public static readonly (string Code, string NativeName)[] Languages =
         {
             ("en", "English"),
-            ("de", "Deutsch")
+            ("de", "Deutsch"),
+            ("es", "Español"),
+            ("fr", "Français"),
+            ("pt", "Português"),
+            ("it", "Italiano")
         };
 
         private static readonly Dictionary<string, string> English = Read("en");
