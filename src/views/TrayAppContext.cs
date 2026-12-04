@@ -25,8 +25,7 @@ namespace ChocoButler
         private DateTime? lastUpdateStarted = null;
         private Settings appSettings;
         private readonly Dictionary<(string, string), string> packageFullNameCache = new();
-        private Icon? normalIcon = null;
-        private Icon? alertIcon = null;
+        private TrayIconService iconService;
         private UpgradeProgressForm? progressForm;
         private int updateCurrent;
         private int updateTotal;
@@ -104,33 +103,9 @@ namespace ChocoButler
             trayIcon.Text = "ChocoButler";
             trayIcon.Visible = true;
 
-            // Load both embedded icon resources with error handling
-            var assembly = System.Reflection.Assembly.GetExecutingAssembly();
-            var normalResourceName = "ChocoButler.icons.chocobutler.ico";
-            var alertResourceName = "ChocoButler.icons.chocobutler_red.ico";
-            using (Stream? stream = assembly.GetManifestResourceStream(normalResourceName))
-            {
-                if (stream != null)
-                {
-                    normalIcon = new Icon(stream);
-                }
-                else
-                {
-                    Console.WriteLine($"[{DateTime.Now:G}] Failed to load normal icon.");
-                }
-            }
-            using (Stream? stream = assembly.GetManifestResourceStream(alertResourceName))
-            {
-                if (stream != null)
-                {
-                    alertIcon = new Icon(stream);                    
-                }
-                else
-                {
-                    Console.WriteLine($"[{DateTime.Now:G}] Failed to load alert icon.");
-                }
-            }
-            trayIcon.Icon = normalIcon ?? SystemIcons.Application;
+            // The service picks the icon for the configured style, the current state and the taskbar theme
+            trayIcon.Icon = SystemIcons.Application; // Fallback if an icon resource is missing
+            iconService = new TrayIconService(trayIcon, appSettings);
 
             trayIcon.DoubleClick += TrayIcon_DoubleClick;
             trayIcon.BalloonTipClicked += TrayIcon_BalloonTipClicked;
@@ -181,6 +156,8 @@ namespace ChocoButler
             {
                 // Update settings
                 appSettings = settingsForm.GetUpdatedSettings();
+                UpdateStatusMenuItem();
+                iconService.ApplySettings(appSettings);
                 // Only update timer if interval or periodic setting changed
                 if (appSettings.CheckIntervalHours != oldInterval || appSettings.PeriodicChecksEnabled != oldPeriodic)
                 {
@@ -205,6 +182,7 @@ namespace ChocoButler
         private void Exit_Click(object? sender, EventArgs e)
         {
             trayIcon.Visible = false;
+            iconService.Dispose();
             Application.Exit();
         }
 
@@ -234,7 +212,11 @@ namespace ChocoButler
             }
             statusMenuItem.Text = statusLine + "\n" + timeLine;
             
-            // Update tray icon tooltip
+            // Update tray icon and tooltip
+            iconService.SetState(isUpdating ? TrayState.Installing
+                : isChecking ? TrayState.Checking
+                : updatablePackages.Count > 0 ? TrayState.UpdatesAvailable
+                : TrayState.Idle);
             UpdateTrayIconTooltip();
         }
 
@@ -323,17 +305,6 @@ namespace ChocoButler
                 updatablePackages.Clear();
                 updatablePackages.AddRange(packages);
                 Console.WriteLine($"[{DateTime.Now:G}] Found {updatablePackages.Count} outdated package(s).");
-                // Change tray icon based on updates available
-                if (updatablePackages.Count > 0 && alertIcon != null)
-                {
-                    trayIcon.Icon = alertIcon;
-                    Console.WriteLine($"[{DateTime.Now:G}] Set tray icon to alert (red).");
-                }
-                else if (normalIcon != null)
-                {
-                    trayIcon.Icon = normalIcon;
-                    Console.WriteLine($"[{DateTime.Now:G}] Set tray icon to normal.");
-                }
             }
             catch (Exception ex)
             {

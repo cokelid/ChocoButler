@@ -6,6 +6,10 @@
     * A failed package no longer stops the run; failures are listed in the window
     * Cancel: first click finishes the current package and skips the rest, second click kills the running Chocolatey process (closing the window counts as Cancel)
     * Only one UAC prompt per update run
+* New setting **Icon style** with a preview of all icons in the settings dialog:
+    * *Original*: the original brown/red icons
+    * *Classic*: like Original, but the brown icon is easier to read (this is the default)
+    * *Animated*: a monochrome chocolate-bar icon that fits the Windows 11 tray and follows the taskbar theme (light/dark). It has separate icons for "no updates", "checking", "updates available" and an animated spinner while installing. For each of these states the icon can be colored (green, yellow, red) with a checkbox.
 ### Security
 * The elevated upgrade worker runs the `choco.exe` of the Chocolatey install directory instead of whatever `choco` resolves to via PATH or the working directory
 * Upgrades never install packages that are not installed yet (`--fail-on-not-installed`); package names must start with a letter or digit
@@ -13,6 +17,8 @@
 * Upgrade pipe: the worker only accepts the UI process that started it, and the UI checks that the pipe is served by the worker
 * .NET startup hooks are disabled, so `DOTNET_STARTUP_HOOKS` cannot inject code into the elevated worker
 ### Changes
+* The exe has a new yellow "updates available" icon (including 256 px for Explorer)
+* The brown icon is easier to read (light instead of black lettering) and now contains multiple sizes.
 * Source code moved into `src/` (`views`, `services`, `assets`)
 
 

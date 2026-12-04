@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace ChocoButler
@@ -12,6 +14,17 @@ namespace ChocoButler
         private Button saveButton = null!;
         private Button cancelButton = null!;
         private CheckBox periodicChecksCheckBox = null!;
+        private ComboBox iconStyleComboBox = null!;
+        private Label checkIntervalLabel = null!;
+        private Label hoursLabel = null!;
+        private static readonly TrayState[] PreviewStates = { TrayState.Idle, TrayState.Checking, TrayState.Installing, TrayState.UpdatesAvailable };
+        private static readonly string[] PreviewNames = { "No updates", "Checking", "Installing", "Updates found" };
+        private readonly PictureBox[] previewTiles = new PictureBox[PreviewStates.Length];
+        private readonly Label[] previewCaptions = new Label[PreviewStates.Length];
+        private readonly CheckBox[] colorCheckBoxes = new CheckBox[PreviewStates.Length];
+        private readonly string?[] previewResources = new string?[PreviewStates.Length];
+        private System.Windows.Forms.Timer previewTimer = null!;
+        private int previewFrame = 0;
 
         public SettingsForm(Settings currentSettings)
         {
@@ -23,7 +36,7 @@ namespace ChocoButler
         private void InitializeComponents()
         {
             this.Text = "ChocoButler Settings";
-            this.Size = new System.Drawing.Size(400, 300);
+            this.ClientSize = new System.Drawing.Size(420, 300); // Width and height are adjusted below to the content
             this.FormBorderStyle = FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
@@ -37,34 +50,34 @@ namespace ChocoButler
             {
                 Text = "Periodically check for updates",
                 Location = new System.Drawing.Point(20, y),
-                Size = new System.Drawing.Size(300, 20),
+                AutoSize = true,
                 Checked = true
             };
             periodicChecksCheckBox.CheckedChanged += PeriodicChecksCheckBox_CheckedChanged;
             y += spacing;
 
             // Check interval label and numeric
-            var checkIntervalLabel = new Label
+            checkIntervalLabel = new Label
             {
                 Text = "Check for updates every:",
                 Location = new System.Drawing.Point(20, y),
-                Size = new System.Drawing.Size(200, 20)
+                AutoSize = true
             };
 
             checkIntervalNumeric = new NumericUpDown
             {
-                Location = new System.Drawing.Point(220, y - 2),
+                Location = new System.Drawing.Point(checkIntervalLabel.PreferredWidth + 28, y - 2),
                 Size = new System.Drawing.Size(60, 20),
                 Minimum = 1,
                 Maximum = 999,
                 Value = 1
             };
 
-            var hoursLabel = new Label
+            hoursLabel = new Label
             {
                 Text = "hours",
-                Location = new System.Drawing.Point(290, y),
-                Size = new System.Drawing.Size(50, 20)
+                Location = new System.Drawing.Point(checkIntervalNumeric.Right + 10, y),
+                AutoSize = true
             };
             y += spacing;
 
@@ -73,7 +86,7 @@ namespace ChocoButler
             {
                 Text = "Show notifications when updates are available",
                 Location = new System.Drawing.Point(20, y),
-                Size = new System.Drawing.Size(300, 20),
+                AutoSize = true,
                 Checked = true
             };
             y += spacing;
@@ -83,18 +96,71 @@ namespace ChocoButler
             {
                 Text = "Start with Windows",
                 Location = new System.Drawing.Point(20, y),
-                Size = new System.Drawing.Size(300, 20),
+                AutoSize = true,
                 // This setting is not stored in the settings file, but reflects the state of the Windows Startup folder.
                 Checked = SettingsManager.IsStartupShortcutPresent()
             };
             y += spacing;
 
-            // Buttons
+            var iconStyleLabel = new Label { Text = "Icon style:", AutoSize = true };
+            int comboX = 20 + iconStyleLabel.PreferredWidth + 10;
+
+            // Icon style dropdown (order matches the IconStyle enum)
+            iconStyleLabel.Location = new System.Drawing.Point(20, y + 3);
+            iconStyleComboBox = new ComboBox
+            {
+                Location = new System.Drawing.Point(comboX, y),
+                Size = new System.Drawing.Size(200, 21),
+                DropDownStyle = ComboBoxStyle.DropDownList
+            };
+            iconStyleComboBox.Items.AddRange(new object[] { "Original", "Classic", "Animated" });
+            iconStyleComboBox.SelectedIndexChanged += (s, e) => UpdatePreview();
+            y += spacing;
+
+            // Preview of the icons per state on a tile in the taskbar color. The checkboxes only apply to "Animated".
+            var previewControls = new List<Control>();
+            var tileColor = IconCatalog.TaskbarUsesLightTheme() ? Color.FromArgb(243, 243, 243) : Color.FromArgb(32, 32, 32);
+            for (int i = 0; i < PreviewStates.Length; i++)
+            {
+                int x = 20 + i * 104;
+                previewTiles[i] = new PictureBox
+                {
+                    Location = new System.Drawing.Point(x + 24, y),
+                    Size = new System.Drawing.Size(56, 56),
+                    SizeMode = PictureBoxSizeMode.CenterImage,
+                    BackColor = tileColor
+                };
+                previewCaptions[i] = new Label
+                {
+                    Location = new System.Drawing.Point(x, y + 60),
+                    Size = new System.Drawing.Size(104, 44), // room for two to three lines of translated text
+                    TextAlign = ContentAlignment.TopCenter
+                };
+                colorCheckBoxes[i] = new CheckBox
+                {
+                    Text = "Color",
+                    Location = new System.Drawing.Point(x + 18, y + 108),
+                    AutoSize = true
+                };
+                colorCheckBoxes[i].CheckedChanged += (s, e) => UpdatePreview();
+                previewControls.AddRange(new Control[] { previewTiles[i], previewCaptions[i], colorCheckBoxes[i] });
+            }
+            y += 140;
+
+            // The installing spinner is animated in the preview as well
+            previewTimer = new System.Windows.Forms.Timer { Interval = 350 };
+            previewTimer.Tick += (s, e) =>
+            {
+                previewFrame = (previewFrame + 1) % 4;
+                UpdatePreview();
+            };
+            previewTimer.Start();
+
+            // Buttons (positioned below, once the width is known)
             saveButton = new Button
             {
                 Text = "Save",
-                Location = new System.Drawing.Point(200, 220),
-                Size = new System.Drawing.Size(75, 25),
+                Size = new System.Drawing.Size(90, 25),
                 DialogResult = DialogResult.OK
             };
             saveButton.Click += SaveButton_Click;
@@ -102,8 +168,7 @@ namespace ChocoButler
             cancelButton = new Button
             {
                 Text = "Cancel",
-                Location = new System.Drawing.Point(285, 220),
-                Size = new System.Drawing.Size(75, 25),
+                Size = new System.Drawing.Size(90, 25),
                 DialogResult = DialogResult.Cancel
             };
 
@@ -116,21 +181,27 @@ namespace ChocoButler
                 hoursLabel,
                 showNotificationsCheckBox,
                 startWithWindowsCheckBox,
+                iconStyleLabel,
+                iconStyleComboBox,
                 saveButton,
                 cancelButton
             });
+            this.Controls.AddRange(previewControls.ToArray());
+
+            // Width follows the widest control (translations differ in length), the buttons sit at the right edge
+            int width = 420;
+            foreach (Control control in this.Controls)
+            {
+                if (control is not Button) width = Math.Max(width, control.Right + 20);
+            }
+            saveButton.Location = new System.Drawing.Point(width - 20 - 90 - 10 - 90, y);
+            cancelButton.Location = new System.Drawing.Point(width - 20 - 90, y);
 
             this.AcceptButton = saveButton;
             this.CancelButton = cancelButton;
+            this.ClientSize = new System.Drawing.Size(width, saveButton.Bottom + 15);
 
-            // Helper to enable/disable interval controls
-            void SetIntervalControlsEnabled(bool enabled)
-            {
-                checkIntervalLabel.Enabled = enabled;
-                checkIntervalNumeric.Enabled = enabled;
-                hoursLabel.Enabled = enabled;
-            }
-            SetIntervalControlsEnabled(periodicChecksCheckBox.Checked);
+            PeriodicChecksCheckBox_CheckedChanged(null, EventArgs.Empty); // enable/disable the interval controls
         }
 
         private void LoadSettings()
@@ -138,6 +209,39 @@ namespace ChocoButler
             checkIntervalNumeric.Value = settings.CheckIntervalHours;
             showNotificationsCheckBox.Checked = settings.ShowNotifications;
             periodicChecksCheckBox.Checked = settings.PeriodicChecksEnabled;
+            iconStyleComboBox.SelectedIndex = Math.Min((int)settings.IconStyle, iconStyleComboBox.Items.Count - 1);
+            colorCheckBoxes[0].Checked = settings.ColorNormal;
+            colorCheckBoxes[1].Checked = settings.ColorChecking;
+            colorCheckBoxes[2].Checked = settings.ColorInstalling;
+            colorCheckBoxes[3].Checked = settings.ColorUpdates;
+            UpdatePreview();
+        }
+
+        // Shows the icon of each state for the selected style. Only the Animated style can be colored per state.
+        private void UpdatePreview()
+        {
+            var style = iconStyleComboBox.SelectedIndex >= 0 ? (IconStyle)iconStyleComboBox.SelectedIndex : IconStyle.Classic;
+            bool light = IconCatalog.TaskbarUsesLightTheme();
+            for (int i = 0; i < PreviewStates.Length; i++)
+            {
+                colorCheckBoxes[i].Enabled = style == IconStyle.Animated;
+                string? resource = IconCatalog.GetResourceName(style, PreviewStates[i], colorCheckBoxes[i].Checked, previewFrame, light);
+                previewCaptions[i].Text = resource == null ? $"{PreviewNames[i]}{Environment.NewLine}{"(keeps icon)"}" : PreviewNames[i];
+                if (resource == previewResources[i]) continue;
+
+                previewResources[i] = resource;
+                var old = previewTiles[i].Image;
+                using var icon = resource == null ? null : IconCatalog.Load(resource, new Size(48, 48));
+                previewTiles[i].Image = icon?.ToBitmap();
+                old?.Dispose();
+            }
+        }
+
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            previewTimer.Dispose();
+            foreach (var tile in previewTiles) tile.Image?.Dispose();
+            base.OnFormClosed(e);
         }
 
         private void SaveButton_Click(object? sender, EventArgs e)
@@ -145,6 +249,11 @@ namespace ChocoButler
             settings.CheckIntervalHours = (int)checkIntervalNumeric.Value;
             settings.ShowNotifications = showNotificationsCheckBox.Checked;
             settings.PeriodicChecksEnabled = periodicChecksCheckBox.Checked;
+            settings.IconStyle = (IconStyle)iconStyleComboBox.SelectedIndex;
+            settings.ColorNormal = colorCheckBoxes[0].Checked;
+            settings.ColorChecking = colorCheckBoxes[1].Checked;
+            settings.ColorInstalling = colorCheckBoxes[2].Checked;
+            settings.ColorUpdates = colorCheckBoxes[3].Checked;
             // The 'Start with Windows' setting is not stored in the settings file, but reflects the state of the Windows Startup folder.
             SettingsManager.SetStartupShortcut(startWithWindowsCheckBox.Checked);
             
@@ -160,15 +269,9 @@ namespace ChocoButler
         {
             // Enable/disable interval controls based on periodic checks
             var enabled = periodicChecksCheckBox.Checked;
-            foreach (Control ctrl in this.Controls)
-            {
-                if (ctrl is Label lbl && lbl.Text.StartsWith("Check for updates every"))
-                    lbl.Enabled = enabled;
-                if (ctrl is NumericUpDown num)
-                    num.Enabled = enabled;
-                if (ctrl is Label lbl2 && lbl2.Text == "hours")
-                    lbl2.Enabled = enabled;
-            }
+            checkIntervalLabel.Enabled = enabled;
+            checkIntervalNumeric.Enabled = enabled;
+            hoursLabel.Enabled = enabled;
         }
     }
-} 
+}
