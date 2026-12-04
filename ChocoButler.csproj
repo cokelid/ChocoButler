@@ -6,6 +6,7 @@
     <TargetFramework>net8.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable>
+    <StartupHookSupport>false</StartupHookSupport> <!-- DOTNET_STARTUP_HOOKS of the user must not inject code into the elevated worker -->
     <ApplicationIcon>src\assets\icons\chocobutler.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>

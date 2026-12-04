@@ -4,6 +4,9 @@
 ### Security
 * The elevated upgrade worker runs the `choco.exe` of the Chocolatey install directory instead of whatever `choco` resolves to via PATH or the working directory
 * Upgrades never install packages that are not installed yet (`--fail-on-not-installed`); package names must start with a letter or digit
+* Named pipe of the upgrade worker: first instance only, no access for network logons
+* Upgrade pipe: the worker only accepts the UI process that started it, and the UI checks that the pipe is served by the worker
+* .NET startup hooks are disabled, so `DOTNET_STARTUP_HOOKS` cannot inject code into the elevated worker
 ### Changes
 * Source code moved into `src/` (`views`, `services`, `assets`)
 
