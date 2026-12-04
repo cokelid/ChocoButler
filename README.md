@@ -55,7 +55,9 @@ There are several ways to install available upgrades:
 - **Click notification**: Click on the notification popup to install updates
 - **Individual packages**: Right-click → "Outdated Packages" → select specific packages
 
-This will install outdated package updates with administrator privileges. This effectively runs `choco upgrade <packages> --yes` under the covers.
+This will install outdated package updates with administrator privileges (one UAC prompt per run). Each package is upgraded separately, effectively running `choco upgrade <package> --yes`, and a progress window shows the overall progress, the current package and which packages succeeded or failed. A failed package does not stop the run.
+
+The **Cancel** button finishes the current package and skips the rest; a second click (the button then reads **Kill process**) kills the running Chocolatey process, which can leave that package half-installed. Closing the window counts as Cancel.
 
 ### Menu Options
 By right-clicking the ChocoButler icon you can:

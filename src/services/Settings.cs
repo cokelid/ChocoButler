@@ -10,6 +10,7 @@ namespace ChocoButler
         public bool ShowNotifications { get; set; } = true;
         // The 'Start with Windows' setting is not stored here. It reflects the state of the Windows Startup folder.
         public bool PeriodicChecksEnabled { get; set; } = true;
+        public bool ShowUpgradeList { get; set; } = true; // "Show list" in the upgrade progress window
     }
 
     public static class SettingsManager
