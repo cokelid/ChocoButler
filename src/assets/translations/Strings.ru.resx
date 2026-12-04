@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Menu.InstallUpdates" xml:space="preserve"><value>Установить обновления ({0})...</value></data>
+  <data name="Menu.OutdatedPackages" xml:space="preserve"><value>Устаревшие пакеты</value></data>
+  <data name="Menu.CheckNow" xml:space="preserve"><value>Проверить устаревшие пакеты сейчас</value></data>
+  <data name="Menu.Settings" xml:space="preserve"><value>Настройки...</value></data>
+  <data name="Menu.Exit" xml:space="preserve"><value>Выход</value></data>
+  <data name="Menu.Advanced" xml:space="preserve"><value>Дополнительно</value></data>
+  <data name="Menu.OpenReadme" xml:space="preserve"><value>Открыть README ChocoButler (веб)</value></data>
+  <data name="Menu.OpenLog" xml:space="preserve"><value>Открыть файл журнала Chocolatey</value></data>
+  <data name="Menu.LogNotFound" xml:space="preserve"><value>(Файл журнала Chocolatey не найден?)</value></data>
+  <data name="Menu.OpenGui" xml:space="preserve"><value>Открыть Chocolatey GUI</value></data>
+  <data name="Menu.GuiNotFound" xml:space="preserve"><value>(Chocolatey GUI не найден)</value></data>
+  <data name="Menu.About" xml:space="preserve"><value>О программе</value></data>
+  <data name="Status.Updating.One" xml:space="preserve"><value>Обновление пакетов {0}/{1}</value></data>
+  <data name="Status.Updating.Other" xml:space="preserve"><value>Обновление пакетов {0}/{1}</value></data>
+  <data name="Status.StartedAt" xml:space="preserve"><value>Начато: {0}</value></data>
+  <data name="Status.StartingUpdate" xml:space="preserve"><value>Запуск обновления...</value></data>
+  <data name="Status.Checking" xml:space="preserve"><value>Проверка устаревших пакетов...</value></data>
+  <data name="Status.CheckStartedAt" xml:space="preserve"><value>Проверка начата: {0}</value></data>
+  <data name="Status.CheckStarted" xml:space="preserve"><value>Проверка начата...</value></data>
+  <data name="Status.NoOutdated" xml:space="preserve"><value>Устаревших пакетов нет</value></data>
+  <data name="Status.Outdated.One" xml:space="preserve"><value>Устаревших пакетов: {0}</value></data>
+  <data name="Status.Outdated.Other" xml:space="preserve"><value>Устаревших пакетов: {0}</value></data>
+  <data name="Status.LastChecked" xml:space="preserve"><value>Последняя проверка: {0}</value></data>
+  <data name="Status.NoCheckYet" xml:space="preserve"><value>Проверка ещё не выполнялась</value></data>
+  <data name="Tip.Updating" xml:space="preserve"><value>ChocoButler - Обновление {0}/{1}</value></data>
+  <data name="Tip.Checking" xml:space="preserve"><value>ChocoButler - Проверка устаревших пакетов...</value></data>
+  <data name="Tip.UpdatesAvailable.One" xml:space="preserve"><value>ChocoButler - доступно обновлений: {0}</value></data>
+  <data name="Tip.UpdatesAvailable.Other" xml:space="preserve"><value>ChocoButler - доступно обновлений: {0}</value></data>
+  <data name="Tip.NoUpdates" xml:space="preserve"><value>ChocoButler - Обновлений нет</value></data>
+  <data name="Msg.CheckFailedNetwork" xml:space="preserve"><value>Не удалось проверить обновления. Проверьте подключение к Интернету и повторите попытку.</value></data>
+  <data name="Msg.CheckError" xml:space="preserve"><value>Ошибка при проверке обновлений: {0}</value></data>
+  <data name="Balloon.Title" xml:space="preserve"><value>Устаревшие пакеты Chocolatey</value></data>
+  <data name="Balloon.Body.One" xml:space="preserve"><value>Устаревших пакетов: {0}
+{1}</value></data>
+  <data name="Balloon.Body.Other" xml:space="preserve"><value>Устаревших пакетов: {0}
+{1}</value></data>
+  <data name="Msg.ConfirmUpgrade.One" xml:space="preserve"><value>Обновить пакетов: {0}?
+
+{1}</value></data>
+  <data name="Msg.ConfirmUpgrade.Other" xml:space="preserve"><value>Обновить пакетов: {0}?
+
+{1}</value></data>
+  <data name="Msg.CheckRunning" xml:space="preserve"><value>Проверка устаревших пакетов уже выполняется. Повторите попытку после её завершения.</value></data>
+  <data name="Msg.NoUpdates" xml:space="preserve"><value>Обновлений нет.</value></data>
+  <data name="Msg.UacDeclined" xml:space="preserve"><value>Обновление отменено (права администратора не предоставлены).</value></data>
+  <data name="Msg.UpgradeError" xml:space="preserve"><value>Ошибка при выполнении обновления: {0}</value></data>
+  <data name="Msg.SettingsFileNotImplemented" xml:space="preserve"><value>Открыть файл настроек (пока не реализовано)</value></data>
+  <data name="Msg.OpenReadmeFailed" xml:space="preserve"><value>Не удалось открыть README: {0}</value></data>
+  <data name="Msg.OpenLogFailed" xml:space="preserve"><value>Не удалось открыть файл журнала: {0}</value></data>
+  <data name="Msg.LogNotFound" xml:space="preserve"><value>Файл журнала Chocolatey не найден.</value></data>
+  <data name="Msg.OpenGuiFailed" xml:space="preserve"><value>Не удалось открыть Chocolatey GUI: {0}</value></data>
+  <data name="Msg.GuiNotFound" xml:space="preserve"><value>Исполняемый файл Chocolatey GUI не найден.</value></data>
+  <data name="Msg.NoSystemFolders" xml:space="preserve"><value>Не удалось определить одну или несколько необходимых системных папок.</value></data>
+  <data name="Msg.NoStartupFolder" xml:space="preserve"><value>Не удалось определить папку автозагрузки Windows.</value></data>
+  <data name="Msg.NoExePath" xml:space="preserve"><value>Не удалось определить путь к исполняемому файлу приложения.</value></data>
+  <data name="Msg.NoWScript" xml:space="preserve"><value>Не удалось получить доступ к COM-объекту WScript.Shell.</value></data>
+  <data name="Msg.NoWScriptCreate" xml:space="preserve"><value>Не удалось создать COM-объект WScript.Shell. Создать ярлык автозагрузки невозможно.</value></data>
+  <data name="Msg.NoShortcutObject" xml:space="preserve"><value>Не удалось создать объект ярлыка. Создать ярлык автозагрузки невозможно.</value></data>
+  <data name="Msg.StartupShortcutCreateFailed" xml:space="preserve"><value>Не удалось создать ярлык автозагрузки: {0}</value></data>
+  <data name="Msg.StartupShortcutError" xml:space="preserve"><value>Ошибка при обновлении ярлыка автозагрузки: {0}</value></data>
+  <data name="Msg.About.Title" xml:space="preserve"><value>О программе ChocoButler</value></data>
+  <data name="Msg.About.Body" xml:space="preserve"><value>ChocoButler
+Версия: {0}
+
+Приложение для области уведомлений Windows для отслеживания и обновления пакетов Chocolatey.
+
+GitHub: {1}
+
+© 2025 Cokelid (https://github.com/cokelid)
+
+Эта программа предоставляется БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ.
+Она распространяется по лицензии GPL-3.0.
+
+Открыть страницу GitHub?</value></data>
+  <data name="Msg.OpenGitHubFailed" xml:space="preserve"><value>Не удалось открыть страницу GitHub: {0}</value></data>
+  <data name="Btn.OK" xml:space="preserve"><value>ОК</value></data>
+  <data name="Btn.Yes" xml:space="preserve"><value>Да</value></data>
+  <data name="Btn.No" xml:space="preserve"><value>Нет</value></data>
+  <data name="Btn.Cancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="Settings.Title" xml:space="preserve"><value>Настройки ChocoButler</value></data>
+  <data name="Settings.Periodic" xml:space="preserve"><value>Периодически проверять обновления</value></data>
+  <data name="Settings.CheckEvery" xml:space="preserve"><value>Проверять обновления каждые:</value></data>
+  <data name="Settings.Hours" xml:space="preserve"><value>ч.</value></data>
+  <data name="Settings.ShowNotifications" xml:space="preserve"><value>Показывать уведомления о доступных обновлениях</value></data>
+  <data name="Settings.StartWithWindows" xml:space="preserve"><value>Запускать вместе с Windows</value></data>
+  <data name="Settings.IconStyle" xml:space="preserve"><value>Стиль значка:</value></data>
+  <data name="Settings.Style.Original" xml:space="preserve"><value>Оригинальный</value></data>
+  <data name="Settings.Style.Classic" xml:space="preserve"><value>Классический</value></data>
+  <data name="Settings.Style.Animated" xml:space="preserve"><value>Анимированный</value></data>
+  <data name="Settings.Theme" xml:space="preserve"><value>Тема:</value></data>
+  <data name="Settings.Theme.System" xml:space="preserve"><value>Системная</value></data>
+  <data name="Settings.Theme.Light" xml:space="preserve"><value>Светлая</value></data>
+  <data name="Settings.Theme.Dark" xml:space="preserve"><value>Тёмная</value></data>
+  <data name="Settings.Language" xml:space="preserve"><value>Язык:</value></data>
+  <data name="Settings.Language.System" xml:space="preserve"><value>Системный</value></data>
+  <data name="Settings.Color" xml:space="preserve"><value>Цвет</value></data>
+  <data name="Preview.Idle" xml:space="preserve"><value>Нет обновлений</value></data>
+  <data name="Preview.Checking" xml:space="preserve"><value>Проверка</value></data>
+  <data name="Preview.Installing" xml:space="preserve"><value>Установка</value></data>
+  <data name="Preview.Updates" xml:space="preserve"><value>Есть обновления</value></data>
+  <data name="Preview.KeepsIcon" xml:space="preserve"><value>(без изменений)</value></data>
+  <data name="Settings.Save" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="Progress.Title" xml:space="preserve"><value>ChocoButler – Установка обновлений</value></data>
+  <data name="Progress.Phase.Starting" xml:space="preserve"><value>Запуск</value></data>
+  <data name="Progress.Phase.Downloading" xml:space="preserve"><value>Загрузка</value></data>
+  <data name="Progress.Phase.Installing" xml:space="preserve"><value>Установка</value></data>
+  <data name="Progress.Phase.Finalizing" xml:space="preserve"><value>Завершение</value></data>
+  <data name="Progress.Status.Starting" xml:space="preserve"><value>Запуск …</value></data>
+  <data name="Progress.Status.Downloading" xml:space="preserve"><value>Загрузка … {0}%</value></data>
+  <data name="Progress.Status.DownloadingNoPercent" xml:space="preserve"><value>Загрузка …</value></data>
+  <data name="Progress.Status.Installing" xml:space="preserve"><value>Установка …</value></data>
+  <data name="Progress.Status.Finalizing" xml:space="preserve"><value>Завершение …</value></data>
+  <data name="Progress.Reboot" xml:space="preserve"><value>Требуется перезагрузка</value></data>
+  <data name="Progress.Aborted" xml:space="preserve"><value>прервано</value></data>
+  <data name="Progress.Error" xml:space="preserve"><value>Ошибка</value></data>
+  <data name="Progress.Exit" xml:space="preserve"><value>Код {0}</value></data>
+  <data name="Progress.Done" xml:space="preserve"><value>Готово</value></data>
+  <data name="Progress.DoneCount" xml:space="preserve"><value>Выполнено {0} из {1}</value></data>
+  <data name="Progress.WaitingInstaller" xml:space="preserve"><value>Ожидание установщика …</value></data>
+  <data name="Progress.Button.Kill" xml:space="preserve"><value>Завершить процесс</value></data>
+  <data name="Progress.Button.Killing" xml:space="preserve"><value>Завершение …</value></data>
+  <data name="Progress.Button.Close" xml:space="preserve"><value>Закрыть</value></data>
+  <data name="Progress.ShowList" xml:space="preserve"><value>Показать список</value></data>
+  <data name="Progress.Status.Aborting" xml:space="preserve"><value>Прерывание … Прерывание может оставить частично установленные пакеты.</value></data>
+  <data name="Progress.Status.CancelRequested" xml:space="preserve"><value>Завершение после {0} … Остальные пакеты будут пропущены.</value></data>
+  <data name="Progress.Sum.Ok" xml:space="preserve"><value>Успешно: {0}</value></data>
+  <data name="Progress.Sum.Fail" xml:space="preserve"><value>Ошибок: {0}</value></data>
+  <data name="Progress.Sum.Skipped" xml:space="preserve"><value>Пропущено: {0}</value></data>
+  <data name="Progress.Col.Package" xml:space="preserve"><value>Пакет</value></data>
+  <data name="Progress.Col.Version" xml:space="preserve"><value>Версия</value></data>
+  <data name="Progress.Col.Result" xml:space="preserve"><value>Результат</value></data>
+  <data name="Exit.Success" xml:space="preserve"><value>Обновление успешно завершено.</value></data>
+  <data name="Exit.3010" xml:space="preserve"><value>Обновление выполнено. Требуется перезагрузка. (Код выхода 3010)</value></data>
+  <data name="Exit.1641" xml:space="preserve"><value>Обновление выполнено. Перезагрузка запущена. (Код выхода 1641)</value></data>
+  <data name="Exit.350" xml:space="preserve"><value>Обнаружена ожидающая перезагрузка, никаких действий не выполнено. (Код выхода 350)</value></data>
+  <data name="Exit.1604" xml:space="preserve"><value>Установка приостановлена, не завершена. (Код выхода 1604)</value></data>
+  <data name="Exit.Minus999" xml:space="preserve"><value>Отменено. Требуются права администратора! (Код выхода -999)</value></data>
+  <data name="Exit.Minus1" xml:space="preserve"><value>Ошибка при обновлении. Обновите вручную. (Код выхода -1)</value></data>
+  <data name="Exit.Unknown" xml:space="preserve"><value>Неизвестная ошибка. Код выхода: {0}. Подробности в файле журнала (меню «Дополнительно»).</value></data>
+  <data name="Run.Skipped" xml:space="preserve"><value>Пропущено (отменено).</value></data>
+  <data name="Run.Aborted" xml:space="preserve"><value>Прервано. Пакет может остаться в несогласованном состоянии; переустановите его командой `choco upgrade --force`.</value></data>
+  <data name="Session.CouldNotConnect" xml:space="preserve"><value>Не удалось подключиться к процессу обновления.</value></data>
+  <data name="Session.NotServed" xml:space="preserve"><value>Канал предоставлен не процессом обновления.</value></data>
+  <data name="Session.Ended" xml:space="preserve"><value>Процесс обновления неожиданно завершился.</value></data>
+  <data name="Session.Lost" xml:space="preserve"><value>Соединение с процессом обновления потеряно.</value></data>
+</root>

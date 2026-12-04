@@ -112,6 +112,7 @@ The following settings are available:
     - *Animated*: a monochrome chocolate-bar icon matching the Windows taskbar theme. It shows separate icons for "no updates", "checking" and "updates available", and a spinner (the bar is eaten piece by piece) while upgrading. A checkbox per state colors that icon (green, yellow, yellow, red).
 
     The settings dialog previews the icons of the selected style.
+- **Language** *System default* (default, follows the Windows display language), *English*, *中文（简体）*, *Español*, *Français*, *Deutsch*, *日本語*, *한국어*, *Português*, *Русский*, *Українська* or *Italiano*. Translations live in `src/assets/translations/Strings.<code>.resx`; to add a language, copy `Strings.resx`, translate the values and add the code to `Loc.Languages`.
 - **Theme** *System default* (default), *Light* or *Dark*. Colors the tray context menu, the settings dialog, message boxes (e.g. About) and the update progress window. *System default* follows the Windows app mode.
 
 

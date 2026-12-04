@@ -86,7 +86,7 @@ namespace ChocoButler.Tests
         public void Resolve_picks_known_languages_and_falls_back_to_English()
         {
             Assert.Equal("de", Loc.Resolve("de"));
-            Assert.Equal("de", Loc.Resolve("DE"));
+            Assert.Equal("zh", Loc.Resolve("ZH"));
             Assert.Equal("en", Loc.Resolve("xx"));
             Assert.Contains(Loc.Resolve(Loc.SystemLanguage), Loc.Languages.Select(l => l.Code));
         }

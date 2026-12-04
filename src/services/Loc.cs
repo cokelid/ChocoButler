@@ -21,7 +21,12 @@ namespace ChocoButler
             ("de", "Deutsch"),
             ("es", "Español"),
             ("fr", "Français"),
+            ("zh", "中文（简体）"),
+            ("ja", "日本語"),
+            ("ko", "한국어"),
             ("pt", "Português"),
+            ("ru", "Русский"),
+            ("uk", "Українська"),
             ("it", "Italiano")
         };
 
