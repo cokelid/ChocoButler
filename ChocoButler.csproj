@@ -9,6 +9,9 @@
     <ApplicationIcon>src\assets\icons\chocobutler.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="tests\**" />
+    <EmbeddedResource Remove="tests\**" />
+    <None Remove="tests\**" />
     <EmbeddedResource Include="src\assets\icons\chocobutler.ico" LogicalName="ChocoButler.icons.chocobutler.ico" />
     <EmbeddedResource Include="src\assets\icons\chocobutler_red.ico" LogicalName="ChocoButler.icons.chocobutler_red.ico" />
   </ItemGroup>

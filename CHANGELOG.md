@@ -1,6 +1,9 @@
 # ChocoButler Changelog
 
 ## v2.1.0 (unreleased)
+### Security
+* The elevated upgrade worker runs the `choco.exe` of the Chocolatey install directory instead of whatever `choco` resolves to via PATH or the working directory
+* Upgrades never install packages that are not installed yet (`--fail-on-not-installed`); package names must start with a letter or digit
 ### Changes
 * Source code moved into `src/` (`views`, `services`, `assets`)
 

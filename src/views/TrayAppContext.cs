@@ -269,7 +269,7 @@ namespace ChocoButler
             try
             {
                 var process = new System.Diagnostics.Process();
-                process.StartInfo.FileName = "choco";
+                process.StartInfo.FileName = ChocoLocator.ResolveOrDefault();
                 process.StartInfo.Arguments = "outdated --no-color -r --ignore-pinned";
                 process.StartInfo.RedirectStandardOutput = true;
                 process.StartInfo.UseShellExecute = false;
@@ -362,7 +362,7 @@ namespace ChocoButler
             try
             {
                 var process = new System.Diagnostics.Process();
-                process.StartInfo.FileName = "choco";
+                process.StartInfo.FileName = ChocoLocator.ResolveOrDefault();
                 process.StartInfo.Arguments = $"info {packageName} --version={version}";
                 process.StartInfo.RedirectStandardOutput = true;
                 process.StartInfo.UseShellExecute = false;
@@ -426,7 +426,7 @@ namespace ChocoButler
                         }
                         // Here we run the upgrade process as administrator
                         var process = new System.Diagnostics.Process();
-                        process.StartInfo.FileName = "choco";
+                        process.StartInfo.FileName = ChocoLocator.ResolveOrDefault();
                         process.StartInfo.Arguments = $"upgrade {packageList} --yes"; // --noop"; // Set to --noop for debugging perhaps
                         process.StartInfo.UseShellExecute = true;
                         process.StartInfo.Verb = "runas"; // Prompt for elevation
@@ -748,7 +748,7 @@ namespace ChocoButler
             try
             {
                 var process = new System.Diagnostics.Process();
-                process.StartInfo.FileName = "choco";
+                process.StartInfo.FileName = ChocoLocator.ResolveOrDefault();
                 process.StartInfo.Arguments = "--version";
                 process.StartInfo.RedirectStandardOutput = true;
                 process.StartInfo.UseShellExecute = false;
