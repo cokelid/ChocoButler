@@ -98,6 +98,11 @@ namespace ChocoButler
             {
                 if (!disposed) FinishUnexpectedly("The connection to the upgrade worker was lost.");
             }
+            catch (Exception ex)
+            {
+                // Never leave the UI without RunFinished, or the progress window cannot be closed (e.g. JsonException on a bad line)
+                if (!disposed) FinishUnexpectedly($"Unexpected error in the upgrade session: {ex.Message}");
+            }
         }
 
         // Known if ShellExecute returned the process handle; not guaranteed for an elevated process
