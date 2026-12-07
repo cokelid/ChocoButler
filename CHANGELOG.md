@@ -1,5 +1,21 @@
 # ChocoButler Changelog
 
+## v2.1.0 (unreleased)
+### Added
+* Updates are now installed package by package with a progress window (overall progress, current package and phase, list of finished and failed packages) instead of one console window
+    * A failed package no longer stops the run; failures are listed in the window
+    * Cancel: first click finishes the current package and skips the rest, second click kills the running Chocolatey process (closing the window counts as Cancel)
+    * Only one UAC prompt per update run
+### Security
+* The elevated upgrade worker runs the `choco.exe` of the Chocolatey install directory instead of whatever `choco` resolves to via PATH or the working directory
+* Upgrades never install packages that are not installed yet (`--fail-on-not-installed`); package names must start with a letter or digit
+* Named pipe of the upgrade worker: first instance only, no access for network logons
+* Upgrade pipe: the worker only accepts the UI process that started it, and the UI checks that the pipe is served by the worker
+* .NET startup hooks are disabled, so `DOTNET_STARTUP_HOOKS` cannot inject code into the elevated worker
+### Changes
+* Source code moved into `src/` (`views`, `services`, `assets`)
+
+
 ## [[v2.0.0](https://github.com/cokelid/ChocoButler/releases/tag/v2.0.0)] 2025-07-13
 ### Changes
 * Version 2 is a complete rewrite of Chocobutler

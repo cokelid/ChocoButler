@@ -49,3 +49,9 @@ _ReSharper*/
 desktop.ini
 *.sln
 package/private/
+
+# Python
+__pycache__/
+
+# Specs, tickets and mockups (local only)
+spec/
