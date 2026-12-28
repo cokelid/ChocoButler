@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
@@ -13,11 +14,15 @@ namespace ChocoButler
     public sealed class UpgradeProgressForm : Form
     {
         private sealed record Palette(Color Win, Color Foot, Color Line, Color Text, Color Sub, Color Accent, Color Track,
-            Color Ok, Color Fail, Color Warn, Color Field, Color FieldLine, Color Btn, Color BtnLine, Color OnAccent);
+            Color Ok, Color Fail, Color Warn, Color Field, Color FieldLine, Color Btn, Color BtnLine, Color OnAccent, bool Dark);
 
         private static readonly Palette Light = new(
             Color.White, Rgb(0xf3f3f3), Rgb(0xe0e0e0), Rgb(0x1b1b1b), Rgb(0x6b6b6b), Rgb(0x0067c0), Rgb(0xe6e6e6),
-            Rgb(0x107c10), Rgb(0xc42b1c), Rgb(0x9d5d00), Rgb(0xfafafa), Rgb(0xc8c8c8), Rgb(0xfbfbfb), Rgb(0xd1d1d1), Color.White);
+            Rgb(0x107c10), Rgb(0xc42b1c), Rgb(0x9d5d00), Rgb(0xfafafa), Rgb(0xc8c8c8), Rgb(0xfbfbfb), Rgb(0xd1d1d1), Color.White, false);
+
+        private static readonly Palette Dark = new(
+            Rgb(0x2b2b2b), Rgb(0x1c1c1c), Rgb(0x3d3d3d), Rgb(0xf2f2f2), Rgb(0xa0a0a0), Rgb(0x4cc2ff), Rgb(0x454545),
+            Rgb(0x6ccb5f), Rgb(0xff4d4d), Rgb(0xfce100), Rgb(0x202020), Rgb(0x4a4a4a), Rgb(0x373737), Rgb(0x4a4a4a), Color.Black, true);
 
         private sealed record Row(bool Ok, string Name, string Version, string Result, string Tooltip, bool Warn, bool Running = false);
 
@@ -54,10 +59,10 @@ namespace ChocoButler
         private bool finished;
         private bool listVisible;
 
-        public UpgradeProgressForm(IReadOnlyList<PackageRef> packages, bool showList, Icon? icon)
+        public UpgradeProgressForm(IReadOnlyList<PackageRef> packages, bool showList, Icon? icon, bool? lightMode = null)
         {
             this.packages = packages;
-            pal = Light;
+            pal = lightMode ?? ThemeService.SystemUsesLightApps() ? Light : Dark;
             listVisible = showList;
 
             Text = "ChocoButler – Installing updates";
@@ -486,6 +491,16 @@ namespace ChocoButler
             base.OnFormClosing(e);
         }
 
+        protected override void OnHandleCreated(EventArgs e)
+        {
+            base.OnHandleCreated(e);
+            if (pal.Dark)
+            {
+                int on = 1;
+                DwmSetWindowAttribute(Handle, 20 /* DWMWA_USE_IMMERSIVE_DARK_MODE */, ref on, sizeof(int));
+            }
+        }
+
         // ------------------------------------------------------------------ helpers
 
         private int S(int value) => (int)Math.Round(value * DeviceDpi / 96.0);
@@ -497,6 +512,9 @@ namespace ChocoButler
                 (int)(under.R + (over.R - under.R) * amount),
                 (int)(under.G + (over.G - under.G) * amount),
                 (int)(under.B + (over.B - under.B) * amount));
+
+        [DllImport("dwmapi.dll")]
+        private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);
 
         private sealed class BufferedListView : ListView
         {

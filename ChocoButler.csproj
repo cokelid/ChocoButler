@@ -7,13 +7,12 @@
     <UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable>
     <StartupHookSupport>false</StartupHookSupport> <!-- DOTNET_STARTUP_HOOKS of the user must not inject code into the elevated worker -->
-    <ApplicationIcon>src\assets\icons\chocobutler.ico</ApplicationIcon>
+    <ApplicationIcon>src\assets\chocobutler_app.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="tests\**" />
     <EmbeddedResource Remove="tests\**" />
     <None Remove="tests\**" />
-    <EmbeddedResource Include="src\assets\icons\chocobutler.ico" LogicalName="ChocoButler.icons.chocobutler.ico" />
-    <EmbeddedResource Include="src\assets\icons\chocobutler_red.ico" LogicalName="ChocoButler.icons.chocobutler_red.ico" />
+    <EmbeddedResource Include="src\assets\icons\*.ico" LogicalName="ChocoButler.icons.%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>
