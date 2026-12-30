@@ -65,7 +65,7 @@ namespace ChocoButler
             pal = lightMode ?? ThemeService.SystemUsesLightApps() ? Light : Dark;
             listVisible = showList;
 
-            Text = "ChocoButler – Installing updates";
+            Text = Loc.T("Progress.Title");
             if (icon != null) Icon = icon;
             Font = new Font("Segoe UI", 9f);
             FormBorderStyle = FormBorderStyle.FixedSingle;
@@ -127,10 +127,10 @@ namespace ChocoButler
 
         private static string PhaseText(UpgradePhase phase) => phase switch
         {
-            UpgradePhase.Downloading => "Downloading",
-            UpgradePhase.Installing => "Installing",
-            UpgradePhase.Finalizing => "Finalizing",
-            _ => "Starting"
+            UpgradePhase.Downloading => Loc.T("Progress.Phase.Downloading"),
+            UpgradePhase.Installing => Loc.T("Progress.Phase.Installing"),
+            UpgradePhase.Finalizing => Loc.T("Progress.Phase.Finalizing"),
+            _ => Loc.T("Progress.Phase.Starting")
         };
 
         // The package in progress is listed right away, so the list is not empty at the start
@@ -168,16 +168,16 @@ namespace ChocoButler
                 case PackageOutcome.SucceededRebootRequired:
                     okCount++;
                     rebootCount++;
-                    row = new Row(true, pkg.FullName, version, "Reboot required", result.Message ?? "", true);
+                    row = new Row(true, pkg.FullName, version, Loc.T("Progress.Reboot"), result.Message ?? "", true);
                     break;
                 case PackageOutcome.Aborted:
                     failCount++;
-                    row = new Row(false, pkg.FullName, version, "aborted", result.Message ?? "", false);
+                    row = new Row(false, pkg.FullName, version, Loc.T("Progress.Aborted"), result.Message ?? "", false);
                     break;
                 default:
                     failCount++;
                     row = new Row(false, pkg.FullName, version,
-                        result.ExitCode is int code ? $"Exit {code}" : (result.Message ?? "Error"), result.Message ?? "", false);
+                        result.ExitCode is int code ? Loc.T("Progress.Exit", code) : (result.Message ?? Loc.T("Progress.Error")), result.Message ?? "", false);
                     break;
             }
             rows.Add(row);
@@ -206,8 +206,8 @@ namespace ChocoButler
 
             if (finished)
             {
-                nameLabel.Text = "Finished";
-                versionLabel.Text = $"{done} of {total} done";
+                nameLabel.Text = Loc.T("Progress.Done");
+                versionLabel.Text = Loc.T("Progress.DoneCount", done, total);
                 counterLabel.Text = "";
                 statusLabel.Text = SummaryText();
                 statusLabel.ForeColor = rebootCount > 0 ? pal.Warn : pal.Sub;
@@ -226,10 +226,10 @@ namespace ChocoButler
             }
             else
             {
-                nameLabel.Text = "Starting …";
+                nameLabel.Text = Loc.T("Progress.Status.Starting");
                 versionLabel.Text = "";
                 counterLabel.Text = $"0 / {total}";
-                statusLabel.Text = "Waiting for installer …";
+                statusLabel.Text = Loc.T("Progress.WaitingInstaller");
                 statusLabel.ForeColor = pal.Sub;
                 bar.Value = 0;
             }
@@ -243,14 +243,14 @@ namespace ChocoButler
             switch (state)
             {
                 case RunState.CancelRequested when !finished:
-                    SetButton("Kill process", enabled: true, danger: true, primary: false);
+                    SetButton(Loc.T("Progress.Button.Kill"), enabled: true, danger: true, primary: false);
                     break;
                 case RunState.Aborting when !finished:
-                    SetButton("Killing …", enabled: false, danger: false, primary: false);
+                    SetButton(Loc.T("Progress.Button.Killing"), enabled: false, danger: false, primary: false);
                     break;
                 default:
-                    if (finished) SetButton("Close", enabled: true, danger: false, primary: true);
-                    else SetButton("Cancel", enabled: true, danger: false, primary: false);
+                    if (finished) SetButton(Loc.T("Progress.Button.Close"), enabled: true, danger: false, primary: true);
+                    else SetButton(Loc.T("Btn.Cancel"), enabled: true, danger: false, primary: false);
                     break;
             }
             list.Invalidate();
@@ -259,24 +259,24 @@ namespace ChocoButler
         private (string Text, bool Warn) StatusText(PackageRef pkg)
         {
             if (state == RunState.Aborting)
-                return ("Aborting … Aborting may leave half-installed packages behind.", true);
+                return (Loc.T("Progress.Status.Aborting"), true);
             if (state == RunState.CancelRequested)
-                return ($"Finishing after {pkg.FullName} … The remaining packages will be skipped.", true);
+                return (Loc.T("Progress.Status.CancelRequested", pkg.FullName), true);
             string text = phase switch
             {
-                UpgradePhase.Downloading => percent is int p ? $"Downloading … {p} %" : "Downloading …",
-                UpgradePhase.Installing => "Installing …",
-                UpgradePhase.Finalizing => "Finalizing …",
-                _ => "Starting …"
+                UpgradePhase.Downloading => percent is int p ? Loc.T("Progress.Status.Downloading", p) : Loc.T("Progress.Status.DownloadingNoPercent"),
+                UpgradePhase.Installing => Loc.T("Progress.Status.Installing"),
+                UpgradePhase.Finalizing => Loc.T("Progress.Status.Finalizing"),
+                _ => Loc.T("Progress.Status.Starting")
             };
             return (text, false);
         }
 
         private string SummaryText()
         {
-            var parts = new List<string> { $"{okCount} succeeded", $"{failCount} failed" };
-            if (skippedCount > 0) parts.Add($"{skippedCount} skipped");
-            if (rebootCount > 0) parts.Add("Reboot required");
+            var parts = new List<string> { Loc.T("Progress.Sum.Ok", okCount), Loc.T("Progress.Sum.Fail", failCount) };
+            if (skippedCount > 0) parts.Add(Loc.T("Progress.Sum.Skipped", skippedCount));
+            if (rebootCount > 0) parts.Add(Loc.T("Progress.Reboot"));
             return string.Join(" · ", parts);
         }
 
@@ -348,7 +348,7 @@ namespace ChocoButler
             cancelButton.Click += (_, _) => OnCancelClicked();
             footPanel.Controls.Add(cancelButton);
 
-            showListBox.Text = "Show list";
+            showListBox.Text = Loc.T("Progress.ShowList");
             showListBox.AutoSize = true;
             showListBox.Checked = listVisible;
             showListBox.ForeColor = pal.Text;
@@ -386,9 +386,9 @@ namespace ChocoButler
             list.ForeColor = pal.Text;
             list.Font = new Font("Segoe UI", 8.5f);
             list.Columns.Add("", S(30));
-            list.Columns.Add("Package", S(170));
-            list.Columns.Add("Version", S(150));
-            list.Columns.Add("Result", S(110));
+            list.Columns.Add(Loc.T("Progress.Col.Package"), S(170));
+            list.Columns.Add(Loc.T("Progress.Col.Version"), S(150));
+            list.Columns.Add(Loc.T("Progress.Col.Result"), S(110));
             list.ClientSizeChanged += (_, _) => FitLastColumn();
             list.DrawColumnHeader += DrawHeader;
             list.DrawSubItem += DrawSubItem;

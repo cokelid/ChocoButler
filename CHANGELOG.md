@@ -11,6 +11,7 @@
     * *Classic*: like Original, but the brown icon is easier to read (this is the default)
     * *Animated*: a monochrome chocolate-bar icon that fits the Windows 11 tray and follows the taskbar theme (light/dark). It has separate icons for "no updates", "checking", "updates available" and an animated spinner while installing. For each of these states the icon can be colored (green, yellow, red) with a checkbox.
 * New setting **Theme** (System default, Light, Dark) for the tray context menu, the settings dialog, message boxes and the progress window; by default it follows the Windows app mode
+* New setting **Language** (System default, English, 中文（简体）, Español, Français, Deutsch, 日本語, 한국어, Português, Русский, Українська, Italiano): all texts are translated; by default the Windows display language is used (English if it is not available). The tray menu switches immediately after saving
 ### Security
 * The elevated upgrade worker runs the `choco.exe` of the Chocolatey install directory instead of whatever `choco` resolves to via PATH or the working directory
 * Upgrades never install packages that are not installed yet (`--fail-on-not-installed`); package names must start with a letter or digit

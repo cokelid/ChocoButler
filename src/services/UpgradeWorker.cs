@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace ChocoButler
 {
-    // Elevated process: ChocoButler.exe --upgrade-worker --pipe <name> --user-sid <sid> --parent-pid <pid> --packages a,b,c
+    // Elevated process: ChocoButler.exe --upgrade-worker --pipe <name> --user-sid <sid> --parent-pid <pid> --lang <code> --packages a,b,c
     // Runs the packages with UpgradeRunner and streams the events to the UI process over a named pipe.
     // The package list is fixed by the command line; the pipe only accepts "cancel".
     public static class UpgradeWorker
@@ -19,14 +19,15 @@ namespace ChocoButler
         public const string Switch = "--upgrade-worker";
         private static readonly Regex ValidPipe = new(@"^[A-Za-z0-9-]+$", RegexOptions.Compiled);
 
-        public static string BuildArguments(string pipeName, string userSid, int parentPid, System.Collections.Generic.IEnumerable<string> packages)
-            => $"{Switch} --pipe {pipeName} --user-sid {userSid} --parent-pid {parentPid} --packages {string.Join(",", packages)}";
+        public static string BuildArguments(string pipeName, string userSid, int parentPid, string language, System.Collections.Generic.IEnumerable<string> packages)
+            => $"{Switch} --pipe {pipeName} --user-sid {userSid} --parent-pid {parentPid} --lang {language} --packages {string.Join(",", packages)}";
 
         public static int Run(string[] args)
         {
             string? pipe = Arg(args, "--pipe");
             string? sid = Arg(args, "--user-sid");
             bool hasParent = int.TryParse(Arg(args, "--parent-pid"), out int parentPid);
+            Loc.Use(Arg(args, "--lang") is { Length: <= 8 } lang ? lang : null); // messages of this process follow the language of the UI
             var names = (Arg(args, "--packages") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries);
             if (pipe == null || !ValidPipe.IsMatch(pipe) || sid == null || !hasParent || names.Length == 0 || names.Any(n => !ChocoLocator.ValidPackageName.IsMatch(n)))
                 return 2;

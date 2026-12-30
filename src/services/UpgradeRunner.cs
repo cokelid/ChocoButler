@@ -66,7 +66,7 @@ namespace ChocoButler
                 var package = packages[i];
                 if (State is RunState.CancelRequested or RunState.Aborting)
                 {
-                    results.Add(new PackageResult(package, PackageOutcome.Skipped, null, "Skipped (cancelled)."));
+                    results.Add(new PackageResult(package, PackageOutcome.Skipped, null, Loc.T("Run.Skipped")));
                     continue;
                 }
 
@@ -111,7 +111,7 @@ namespace ChocoButler
             catch (OperationCanceledException)
             {
                 return new PackageResult(package, PackageOutcome.Aborted, null,
-                    "Aborted. The package may be left in an inconsistent state; reinstall it with `choco upgrade --force`.");
+                    Loc.T("Run.Aborted"));
             }
             catch (Exception ex)
             {

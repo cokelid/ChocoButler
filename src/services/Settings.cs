@@ -20,6 +20,7 @@ namespace ChocoButler
         public bool ColorUpdates { get; set; } = false;
         [JsonConverter(typeof(JsonStringEnumConverter))]
         public AppTheme Theme { get; set; } = AppTheme.System; // Light/dark of the tray menu and the upgrade window
+        public string Language { get; set; } = Loc.SystemLanguage; // "" = Windows display language, else a code from Loc.Languages
         public bool ShowUpgradeList { get; set; } = true; // "Show list" in the upgrade progress window
     }
 
@@ -65,7 +66,7 @@ namespace ChocoButler
             string? startupFolder = Environment.GetFolderPath(Environment.SpecialFolder.Startup);
             if (string.IsNullOrEmpty(startupFolder))
             {
-                System.Windows.Forms.MessageBox.Show("Could not determine the Windows Startup folder.", "ChocoButler", System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Error);
+                System.Windows.Forms.MessageBox.Show(Loc.T("Msg.NoStartupFolder"), "ChocoButler", System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Error);
                 return false;
             }
             string shortcutPath = Path.Combine(startupFolder, "ChocoButler.lnk");
@@ -79,14 +80,14 @@ namespace ChocoButler
                 string? startupFolder = Environment.GetFolderPath(Environment.SpecialFolder.Startup);
                 if (string.IsNullOrEmpty(startupFolder))
                 {
-                    System.Windows.Forms.MessageBox.Show("Could not determine the Windows Startup folder.", "ChocoButler", System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Error);
+                    System.Windows.Forms.MessageBox.Show(Loc.T("Msg.NoStartupFolder"), "ChocoButler", System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Error);
                     return;
                 }
                 string shortcutPath = Path.Combine(startupFolder, "ChocoButler.lnk");
                 string? exePath = System.Windows.Forms.Application.ExecutablePath;
                 if (string.IsNullOrEmpty(exePath))
                 {
-                    System.Windows.Forms.MessageBox.Show("Could not determine the application executable path.", "ChocoButler", System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Error);
+                    System.Windows.Forms.MessageBox.Show(Loc.T("Msg.NoExePath"), "ChocoButler", System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Error);
                     return;
                 }
                 if (enable)
@@ -94,7 +95,7 @@ namespace ChocoButler
                     Type? shellType = Type.GetTypeFromProgID("WScript.Shell");
                     if (shellType == null)
                     {
-                        System.Windows.Forms.MessageBox.Show("Could not access WScript.Shell COM object.", "ChocoButler", System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Error);
+                        System.Windows.Forms.MessageBox.Show(Loc.T("Msg.NoWScript"), "ChocoButler", System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Error);
                         return;
                     }
                     try
@@ -102,13 +103,13 @@ namespace ChocoButler
                         dynamic? shell = Activator.CreateInstance(shellType);
                         if (shell == null)
                         {
-                            System.Windows.Forms.MessageBox.Show("Failed to create WScript.Shell COM object. Cannot create startup shortcut.", "ChocoButler", System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Error);
+                            System.Windows.Forms.MessageBox.Show(Loc.T("Msg.NoWScriptCreate"), "ChocoButler", System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Error);
                             return;
                         }
                         dynamic? shortcut = shell.CreateShortcut(shortcutPath);
                         if (shortcut == null)
                         {
-                            System.Windows.Forms.MessageBox.Show("Failed to create shortcut object. Cannot create startup shortcut.", "ChocoButler", System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Error);
+                            System.Windows.Forms.MessageBox.Show(Loc.T("Msg.NoShortcutObject"), "ChocoButler", System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Error);
                             return;
                         }
                         shortcut.TargetPath = exePath;
@@ -118,7 +119,7 @@ namespace ChocoButler
                     }
                     catch (Exception ex)
                     {
-                        System.Windows.Forms.MessageBox.Show($"Failed to create startup shortcut: {ex.Message}", "ChocoButler", System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Error);
+                        System.Windows.Forms.MessageBox.Show(Loc.T("Msg.StartupShortcutCreateFailed", ex.Message), "ChocoButler", System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Error);
                         Console.WriteLine($"[{DateTime.Now:G}] Failed to create startup shortcut: {ex.Message}");
                     }
                 }
@@ -133,7 +134,7 @@ namespace ChocoButler
             }
             catch (Exception ex)
             {
-                System.Windows.Forms.MessageBox.Show($"Error updating startup shortcut: {ex.Message}", "ChocoButler", System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Error);
+                System.Windows.Forms.MessageBox.Show(Loc.T("Msg.StartupShortcutError", ex.Message), "ChocoButler", System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Error);
                 Console.WriteLine($"[{DateTime.Now:G}] Error updating startup shortcut: {ex.Message}");
             }
         }
